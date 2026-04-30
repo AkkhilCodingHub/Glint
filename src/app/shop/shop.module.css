@@ -1,0 +1,101 @@
+.shopPage {
+  min-height: 100vh;
+  padding-bottom: 8rem;
+}
+
+.header {
+  padding: 8rem 0 4rem;
+  text-align: center;
+  background-color: #0d0d0d;
+}
+
+.title {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+}
+
+.content {
+  margin-top: 4rem;
+}
+
+.filterBar {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.filterItem {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.filterItem:hover, .filterItem.active {
+  opacity: 1;
+  color: var(--accent-gold);
+}
+
+.filterItem.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1.6rem;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-gold);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.noResults {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 5rem;
+  opacity: 0.5;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 3rem;
+  }
+  
+  .filterBar {
+    gap: 1.5rem;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 0 1rem 1rem;
+    scrollbar-width: none;
+  }
+  
+  .filterBar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

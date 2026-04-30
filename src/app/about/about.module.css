@@ -1,0 +1,125 @@
+.aboutPage {
+  width: 100%;
+}
+
+.hero {
+  height: 60vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/catalog/WhatsApp Image 2026-04-29 at 10.47.05 PM.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+}
+
+.heroTitle {
+  font-size: 5rem;
+  color: var(--foreground);
+}
+
+.content {
+  padding: 8rem 0;
+}
+
+.brandDescription {
+  max-width: 800px;
+  margin: 0 auto 10rem;
+  text-align: center;
+}
+
+.brandDescription p {
+  font-size: 1.4rem;
+  line-height: 1.8;
+  opacity: 0.8;
+  margin-bottom: 2.5rem;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.valueGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.valueCard {
+  background-color: var(--card-bg);
+  padding: 4rem 2rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  transition: var(--transition-smooth);
+}
+
+.valueCard:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-10px);
+}
+
+.valueIcon {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  color: var(--accent-gold);
+  margin-bottom: 2rem;
+  display: inline-block;
+  border-bottom: 2px solid var(--accent-gold);
+}
+
+.valueCard h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.valueCard p {
+  font-size: 1rem;
+  opacity: 0.6;
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .heroTitle {
+    font-size: 3.5rem;
+  }
+  
+  .valueGrid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 40vh;
+  }
+  
+  .brandDescription p {
+    font-size: 1.1rem;
+  }
+  
+  .sectionTitle {
+    font-size: 2rem;
+  }
+}

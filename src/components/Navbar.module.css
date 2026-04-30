@@ -1,0 +1,77 @@
+.navbar {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--background);
+}
+
+.announcement {
+  background-color: var(--accent-gold);
+  color: #0a0a0a;
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.mainNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(10px);
+  background-color: rgba(10, 10, 10, 0.8);
+}
+
+.logo {
+  font-size: 2rem;
+}
+
+.links {
+  display: flex;
+  gap: 2.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+}
+
+.links a {
+  opacity: 0.8;
+}
+
+.links a:hover {
+  opacity: 1;
+  color: var(--accent-gold);
+}
+
+.cartBtn {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--foreground);
+  opacity: 0.8;
+}
+
+.cartBtn:hover {
+  opacity: 1;
+  color: var(--accent-gold);
+}
+
+@media (max-width: 768px) {
+  .links {
+    display: none; /* Mobile menu logic can be added later */
+  }
+  
+  .mainNav {
+    padding: 1rem 1.5rem;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,126 @@
+.contactPage {
+  padding: 10rem 0 8rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+
+.title {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.6;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.infoBlock h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+  margin-bottom: 1rem;
+}
+
+.infoBlock p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.formContainer {
+  background-color: var(--card-bg);
+  padding: 4rem;
+  border: 1px solid var(--border-color);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.inputGroup label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+
+.input, .textarea {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.input:focus, .textarea:focus {
+  border-color: var(--accent-gold);
+}
+
+.textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.brandStatement {
+  margin-top: 10rem;
+  text-align: center;
+  padding: 5rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.brandStatement p {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-style: italic;
+  max-width: 900px;
+  margin: 0 auto;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+  }
+  
+  .formContainer {
+    padding: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 3rem;
+  }
+  
+  .brandStatement p {
+    font-size: 1.4rem;
+  }
+}
