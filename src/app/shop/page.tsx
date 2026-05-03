@@ -14,42 +14,46 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
     ? products.filter(p => p.category === category)
     : products;
 
-  const categories = ['All', 'Jewelry', 'Perfumes', 'Watches'];
+  const categories = [
+    { name: 'ALL PRODUCTS', slug: 'All' },
+    { name: 'NEW ARRIVALS', slug: 'Jewelry' }, // Map to existing categories for demo
+    { name: 'BEST SELLERS', slug: 'Watches' }
+  ];
 
   return (
     <div className={styles.shopPage}>
-      <header className={styles.header}>
-        <div className="container">
-          <h1 className={styles.title}>The Collection</h1>
-          <p className={styles.subtitle}>Curated excellence for your lifestyle.</p>
-        </div>
-      </header>
-
-      <div className={styles.content}>
-        <div className="container">
-          <div className={styles.filterBar}>
+      <div className="container">
+        <header className={styles.header}>
+          <h1 className={styles.title}>DRIP ESSENTIALS</h1>
+          
+          <div className={styles.categoryPills}>
             {categories.map((cat) => (
               <Link 
-                key={cat} 
-                href={`/shop?category=${cat}`}
-                className={`${styles.filterItem} ${category === cat || (!category && cat === 'All') ? styles.active : ''}`}
+                key={cat.slug} 
+                href={`/shop?category=${cat.slug}`}
+                className={`${styles.pill} ${category === cat.slug || (!category && cat.slug === 'All') ? styles.active : ''}`}
               >
-                {cat}
+                {cat.name}
               </Link>
             ))}
           </div>
 
-          <div className={styles.grid}>
-            {filteredProducts.length > 0 ? (
-              filteredProducts.map((product) => (
-                <ProductCard key={product.id} {...product} />
-              ))
-            ) : (
-              <div className={styles.noResults}>
-                No products found in this category.
-              </div>
-            )}
+          <div className={styles.toolbar}>
+            <div className={styles.filterBtn}>
+              <span>FILTER</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            </div>
+            <div className={styles.sortBy}>
+              <span>SORT BY</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
           </div>
+        </header>
+
+        <div className={styles.grid}>
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} {...product} />
+          ))}
         </div>
       </div>
     </div>

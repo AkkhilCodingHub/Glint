@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, Cormorant_Garamond } from "next/font/google";
+import { Archivo, Bayon } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Drawers from "@/components/Drawers";
+import { UIProvider } from "@/context/UIContext";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-main",
 });
 
-const cormorantGaramond = Cormorant_Garamond({
+const bayon = Bayon({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-serif",
+  weight: "400",
+  variable: "--font-condensed",
 });
 
 export const metadata: Metadata = {
-  title: "GLINT | Curated Luxury Essentials",
-  description: "Experience the glow with Glint's curated collection of artificial jewelry, premium perfumes, and elegant watches.",
+  title: "DRIP ESSENTIALS | GLINT",
+  description: "Exact replica of the luxury essentials collection.",
 };
-
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export default function RootLayout({
   children,
@@ -27,11 +28,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${cormorantGaramond.variable}`}>
-      <body>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+    <html lang="en" className={`${archivo.variable} ${bayon.variable}`}>
+      <body suppressHydrationWarning>
+        <UIProvider>
+          <Navbar />
+          <Drawers />
+          <main>{children}</main>
+          <Footer />
+        </UIProvider>
       </body>
     </html>
   );

@@ -1,9 +1,11 @@
 .aboutPage {
   width: 100%;
+  background-color: #ffffff;
+  color: #000;
 }
 
 .hero {
-  height: 60vh;
+  height: 50vh;
   position: relative;
   display: flex;
   align-items: center;
@@ -19,7 +21,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.4);
 }
 
 .heroContent {
@@ -28,98 +30,86 @@
 }
 
 .heroTitle {
-  font-size: 5rem;
-  color: var(--foreground);
+  font-family: var(--font-condensed);
+  font-size: 80px;
+  color: #ffffff;
 }
 
 .content {
-  padding: 8rem 0;
+  padding: 80px 0;
 }
 
 .brandDescription {
   max-width: 800px;
-  margin: 0 auto 10rem;
+  margin: 0 auto 100px;
   text-align: center;
 }
 
 .brandDescription p {
-  font-size: 1.4rem;
+  font-size: 18px;
   line-height: 1.8;
-  opacity: 0.8;
-  margin-bottom: 2.5rem;
+  opacity: 0.7;
+  margin-bottom: 24px;
 }
 
 .sectionTitle {
   text-align: center;
-  font-size: 3rem;
-  margin-bottom: 5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-condensed);
+  font-size: 40px;
+  margin-bottom: 60px;
 }
 
 .valueGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
+  gap: 24px;
 }
 
 .valueCard {
-  background-color: var(--card-bg);
-  padding: 4rem 2rem;
+  background-color: #f9f9f9;
+  padding: 60px 40px;
   text-align: center;
-  border: 1px solid var(--border-color);
+  border: 1px solid #e5e5e5;
   transition: var(--transition-smooth);
 }
 
 .valueCard:hover {
-  border-color: var(--accent-gold);
-  transform: translateY(-10px);
+  border-color: #000;
 }
 
 .valueIcon {
-  font-family: var(--font-serif);
-  font-size: 3rem;
-  color: var(--accent-gold);
-  margin-bottom: 2rem;
+  font-family: var(--font-condensed);
+  font-size: 32px;
+  color: #000;
+  margin-bottom: 20px;
   display: inline-block;
-  border-bottom: 2px solid var(--accent-gold);
 }
 
 .valueCard h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-condensed);
+  font-size: 20px;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
 }
 
 .valueCard p {
-  font-size: 1rem;
+  font-size: 14px;
   opacity: 0.6;
   line-height: 1.6;
 }
 
 @media (max-width: 1024px) {
   .heroTitle {
-    font-size: 3.5rem;
+    font-size: 60px;
   }
   
   .valueGrid {
     grid-template-columns: 1fr;
-    max-width: 500px;
-    margin: 0 auto;
   }
 }
 
 @media (max-width: 768px) {
-  .hero {
-    height: 40vh;
-  }
-  
-  .brandDescription p {
-    font-size: 1.1rem;
-  }
-  
-  .sectionTitle {
-    font-size: 2rem;
+  .heroTitle {
+    font-size: 40px;
   }
 }

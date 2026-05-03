@@ -1,0 +1,192 @@
+.cartContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.itemList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+}
+
+.imageWrapper {
+  width: 100px;
+  height: 125px;
+  position: relative;
+  background-color: #f9f9f9;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.name {
+  font-family: var(--font-condensed);
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.variant {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.priceRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e5e5e5;
+  border-radius: 50px;
+}
+
+.qtyBtn {
+  padding: 4px 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.quantity span {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.upsell {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.upsellTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.upsellGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.upsellItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #f9f9f9;
+  padding: 12px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.upsellImage {
+  width: 50px;
+  height: 62px;
+  position: relative;
+}
+
+.upsellImage img {
+  object-fit: cover;
+}
+
+.upsellInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.upsellName {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.upsellPrice {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.addBtn {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.taxInfo {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-bottom: 20px;
+}
+
+.checkoutBtn {
+  width: 100%;
+  background-color: #000;
+  color: #fff;
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 4px;
+}
+
+.empty {
+  text-align: center;
+  padding-top: 100px;
+}
+
+.shopBtn {
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  letter-spacing: 1px;
+}

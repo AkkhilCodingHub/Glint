@@ -1,0 +1,79 @@
+.page {
+  background-color: #ffffff;
+  padding: 100px 0;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.title {
+  font-family: var(--font-condensed);
+  font-size: 48px;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 16px;
+  opacity: 0.6;
+}
+
+.formBox {
+  max-width: 500px;
+  margin: 0 auto 40px;
+  background-color: #f9f9f9;
+  padding: 40px;
+  border: 1px solid #e5e5e5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputGroup label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.5;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #000;
+  font-size: 14px;
+  outline: none;
+}
+
+.trackBtn {
+  background-color: #000;
+  color: #fff;
+  padding: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+.help {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.help a {
+  text-decoration: underline;
+  opacity: 1;
+}

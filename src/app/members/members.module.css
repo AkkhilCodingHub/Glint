@@ -1,0 +1,84 @@
+.page {
+  background-color: #ffffff;
+  padding: 100px 0;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.title {
+  font-family: var(--font-condensed);
+  font-size: 64px;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 18px;
+  opacity: 0.6;
+}
+
+.benefitGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 80px;
+}
+
+.card {
+  background-color: #f9f9f9;
+  padding: 60px 40px;
+  text-align: center;
+  border: 1px solid #e5e5e5;
+}
+
+.card h3 {
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.6;
+}
+
+.actions {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.mainBtn {
+  background-color: #000;
+  color: #fff;
+  padding: 18px 60px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.actions p {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.actions a {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .benefitGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .title {
+    font-size: 40px;
+  }
+}

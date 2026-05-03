@@ -1,0 +1,37 @@
+import styles from './members.module.css';
+import Link from 'next/link';
+
+export default function MembersPage() {
+  return (
+    <div className={styles.page}>
+      <div className="container">
+        <header className={styles.header}>
+          <h1 className={styles.title}>THE MEMBERS CLUB</h1>
+          <p className={styles.subtitle}>Loyal to the vision. Exclusive access for the Drip community.</p>
+        </header>
+
+        <section className={styles.content}>
+          <div className={styles.benefitGrid}>
+            <div className={styles.card}>
+              <h3>EARN POINTS</h3>
+              <p>Earn points for every purchase and redeem them for exclusive discounts.</p>
+            </div>
+            <div className={styles.card}>
+              <h3>EARLY ACCESS</h3>
+              <p>Be the first to shop our newest drops and limited collections.</p>
+            </div>
+            <div className={styles.card}>
+              <h3>VIP EVENTS</h3>
+              <p>Get invited to exclusive community events and pop-ups.</p>
+            </div>
+          </div>
+          
+          <div className={styles.actions}>
+            <button className={styles.mainBtn}>JOIN THE CLUB</button>
+            <p>Already a member? <Link href="/account/login">Log in here</Link></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

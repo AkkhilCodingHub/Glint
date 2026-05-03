@@ -1,0 +1,45 @@
+.page {
+  background-color: #ffffff;
+  padding: 100px 0;
+  color: #000;
+}
+
+.header {
+  margin-bottom: 80px;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 40px;
+}
+
+.title {
+  font-family: var(--font-condensed);
+  font-size: 48px;
+  letter-spacing: 1px;
+}
+
+.content {
+  max-width: 800px;
+}
+
+.section {
+  margin-bottom: 60px;
+}
+
+.section h2 {
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+
+.section p {
+  font-size: 16px;
+  line-height: 1.8;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 32px;
+  }
+}

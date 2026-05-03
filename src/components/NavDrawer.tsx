@@ -1,0 +1,111 @@
+"use client";
+
+import Link from 'next/link';
+import styles from './NavDrawer.module.css';
+import Drawer from './Drawer';
+import { useUI } from '@/context/UIContext';
+import { useState } from 'react';
+
+export default function NavDrawer() {
+  const { activeDrawer, closeDrawer } = useUI();
+  const [openSection, setOpenSection] = useState<string | null>('jewellery');
+
+  const toggleSection = (section: string) => {
+    setOpenSection(openSection === section ? null : section);
+  };
+
+  const sections = {
+    jewellery: {
+      title: 'DRIP PROJECT',
+      links: [
+        { name: 'All Jewellery', href: '/collections/all-jewellery' },
+        { name: 'Best Sellers', href: '/collections/best-sellers' },
+        { name: 'Bracelets', href: '/collections/bracelets' },
+        { name: 'Chains', href: '/collections/chains' },
+        { name: 'Earrings', href: '/collections/earrings' },
+        { name: 'Pendants', href: '/collections/pendants' },
+        { name: 'Rings', href: '/collections/rings' },
+      ]
+    },
+    apparel: {
+      title: 'DRIP APPAREL',
+      links: [
+        { name: 'All Apparel', href: '/collections/all-apparel' },
+        { name: 'Drip Core Collection 1.0', href: '/collections/drip-core-collection-1.0' },
+        { name: 'Cult Classic', href: '/collections/cult-classic' },
+        { name: 'T-shirts', href: '/collections/t-shirts' },
+        { name: 'Shirts', href: '/collections/shirts' },
+        { name: 'Hoodies', href: '/collections/hoodies' },
+      ]
+    }
+  };
+
+  const utilityLinks = [
+    { name: 'Login / Register', href: '/account/login' },
+    { name: 'Members Club', href: '/members' },
+    { name: 'Contact', href: '/contact' },
+    { name: 'Track Order', href: '/track-order' },
+    { name: 'FAQ', href: '/faq' },
+  ];
+
+  return (
+    <Drawer 
+      side="left" 
+      isOpen={activeDrawer === 'nav'} 
+      onClose={closeDrawer} 
+      title="MENU"
+    >
+      <div className={styles.navContainer}>
+        {/* Accordion Sections */}
+        <div className={styles.accordionGroup}>
+          {Object.entries(sections).map(([key, section]) => (
+            <div key={key} className={styles.section}>
+              <button 
+                className={`${styles.sectionTitle} ${openSection === key ? styles.active : ''}`}
+                onClick={() => toggleSection(key)}
+              >
+                {section.title}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={styles.chevron}><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              {openSection === key && (
+                <div className={styles.links}>
+                  {section.links.map((link) => (
+                    <Link 
+                      key={link.name} 
+                      href={link.href} 
+                      className={styles.link}
+                      onClick={closeDrawer}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Utility Links */}
+        <div className={styles.utility}>
+          {utilityLinks.map((link) => (
+            <Link 
+              key={link.name} 
+              href={link.href} 
+              className={styles.utilityLink}
+              onClick={closeDrawer}
+            >
+              {link.name}
+            </Link>
+          ))}
+        </div>
+
+        <div className={styles.footer}>
+          <div className={styles.socials}>
+            <a href="#">INSTAGRAM</a>
+            <a href="#">FACEBOOK</a>
+          </div>
+        </div>
+      </div>
+    </Drawer>
+  );
+}

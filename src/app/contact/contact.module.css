@@ -1,126 +1,116 @@
 .contactPage {
-  padding: 10rem 0 8rem;
+  padding: 80px 0 100px;
+  background-color: #ffffff;
+  color: #000;
 }
 
 .header {
-  text-align: center;
-  margin-bottom: 6rem;
+  margin-bottom: 60px;
 }
 
 .title {
-  font-size: 4rem;
-  margin-bottom: 1rem;
+  font-family: var(--font-condensed);
+  font-size: 48px;
+  margin-bottom: 20px;
 }
 
 .subtitle {
-  font-size: 1.1rem;
-  opacity: 0.6;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.7;
+  max-width: 800px;
 }
 
-.layout {
+.content {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 5rem;
-  align-items: start;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
 }
 
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+.divider {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid #e5e5e5;
+}
+
+.section h2 {
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.infoBlock {
+  margin-bottom: 16px;
 }
 
 .infoBlock h3 {
-  font-size: 0.8rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.5;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--accent-gold);
-  margin-bottom: 1rem;
 }
 
 .infoBlock p {
-  font-size: 1.2rem;
-  opacity: 0.9;
+  font-size: 18px;
+  font-weight: 500;
 }
 
-.formContainer {
-  background-color: var(--card-bg);
-  padding: 4rem;
-  border: 1px solid var(--border-color);
+.formBox {
+  background-color: #f9f9f9;
+  padding: 40px;
+  border: 1px solid #000;
+}
+
+.formTitle {
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  margin-bottom: 32px;
+  text-align: center;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 20px;
 }
 
-.inputGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.inputGroup label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  opacity: 0.6;
-}
-
-.input, .textarea {
+.input {
+  width: 100%;
+  padding: 12px 0;
   background: transparent;
-  border: 1px solid var(--border-color);
-  padding: 1rem;
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  border: none;
+  border-bottom: 1px solid #000;
+  font-size: 14px;
   outline: none;
-  transition: var(--transition-smooth);
-}
-
-.input:focus, .textarea:focus {
-  border-color: var(--accent-gold);
 }
 
 .textarea {
-  min-height: 150px;
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #000;
+  min-height: 100px;
+  font-size: 14px;
+  outline: none;
   resize: vertical;
 }
 
-.brandStatement {
-  margin-top: 10rem;
-  text-align: center;
-  padding: 5rem 0;
-  border-top: 1px solid var(--border-color);
-}
-
-.brandStatement p {
-  font-family: var(--font-serif);
-  font-size: 1.8rem;
-  font-style: italic;
-  max-width: 900px;
-  margin: 0 auto;
-  opacity: 0.8;
-  line-height: 1.6;
-}
-
 @media (max-width: 1024px) {
-  .layout {
+  .content {
     grid-template-columns: 1fr;
-    gap: 5rem;
-  }
-  
-  .formContainer {
-    padding: 2.5rem;
+    gap: 60px;
   }
 }
 
 @media (max-width: 768px) {
   .title {
-    font-size: 3rem;
+    font-size: 32px;
   }
   
-  .brandStatement p {
-    font-size: 1.4rem;
+  .formBox {
+    padding: 24px;
   }
 }

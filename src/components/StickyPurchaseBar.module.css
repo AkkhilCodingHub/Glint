@@ -1,0 +1,81 @@
+.stickyBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border-top: 1px solid #e5e5e5;
+  padding: 12px 0;
+  z-index: 500;
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.productInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.imageWrapper {
+  width: 50px;
+  height: 62px;
+  position: relative;
+  background-color: #f9f9f9;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.price {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--price-red);
+}
+
+.addBtn {
+  background-color: #000;
+  color: #fff;
+  padding: 12px 32px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .productInfo {
+    gap: 12px;
+  }
+  
+  .name {
+    font-size: 12px;
+  }
+  
+  .addBtn {
+    padding: 10px 20px;
+  }
+}

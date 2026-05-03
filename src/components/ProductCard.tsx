@@ -11,6 +11,8 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ id, name, price, image, category }: ProductCardProps) {
+  const oldPrice = price * 1.4;
+
   return (
     <div className={styles.card}>
       <Link href={`/product/${id}`} className={styles.imageLink}>
@@ -20,17 +22,16 @@ export default function ProductCard({ id, name, price, image, category }: Produc
             alt={name} 
             fill 
             className={styles.image}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(max-width: 768px) 50vw, 33vw"
           />
-          <div className={styles.overlay}>
-            <button className="gold-button">Add to Cart</button>
-          </div>
         </div>
       </Link>
       <div className={styles.info}>
-        <span className={styles.category}>{category}</span>
         <h3 className={styles.name}>{name}</h3>
-        <p className={styles.price}>₹{price.toLocaleString()}</p>
+        <div className={styles.priceRow}>
+          <span className={styles.price}>Rs. {price.toLocaleString()}</span>
+          <span className={styles.oldPrice}>Rs. {oldPrice.toLocaleString()}</span>
+        </div>
       </div>
     </div>
   );
