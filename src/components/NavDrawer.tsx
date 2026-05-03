@@ -16,7 +16,7 @@ export default function NavDrawer() {
 
   const sections = {
     jewellery: {
-      title: 'DRIP PROJECT',
+      title: 'GLINT',
       links: [
         { name: 'All Jewellery', href: '/collections/all-jewellery' },
         { name: 'Best Sellers', href: '/collections/best-sellers' },
@@ -28,10 +28,10 @@ export default function NavDrawer() {
       ]
     },
     apparel: {
-      title: 'DRIP APPAREL',
+      title: 'GLINT APPAREL (COMING SOON)',
       links: [
         { name: 'All Apparel', href: '/collections/all-apparel' },
-        { name: 'Drip Core Collection 1.0', href: '/collections/drip-core-collection-1.0' },
+        { name: 'Glint Core Collection 1.0', href: '/collections/glint-core-collection-1.0' },
         { name: 'Cult Classic', href: '/collections/cult-classic' },
         { name: 'T-shirts', href: '/collections/t-shirts' },
         { name: 'Shirts', href: '/collections/shirts' },

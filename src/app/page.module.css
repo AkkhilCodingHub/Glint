@@ -83,10 +83,15 @@
 
 .categoryList {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   overflow-x: auto;
   scrollbar-width: none;
   gap: 40px;
+  padding-bottom: 20px;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
 }
 
 .categoryList::-webkit-scrollbar {
@@ -97,24 +102,27 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 100px;
+  min-width: 130px;
+  flex-shrink: 0;
+  text-decoration: none;
+  scroll-snap-align: start;
 }
 
 .categoryImageWrapper {
-  width: 100px;
-  height: 100px;
+  width: 130px;
+  height: 130px;
   position: relative;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #f9f9f9;
+  background-color: transparent;
   margin-bottom: 16px;
-  border: 1px solid #e5e5e5;
+  border: 4px solid #e2e2e2;
   transition: var(--transition-smooth);
 }
 
 .categoryItem:hover .categoryImageWrapper {
-  transform: scale(1.05);
   border-color: #000;
+  transform: scale(1.02);
 }
 
 .categoryImage {
@@ -122,10 +130,53 @@
 }
 
 .categoryName {
-  font-family: var(--font-condensed);
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
   text-align: center;
+}
+
+.carouselLeftBtn,
+.carouselRightBtn {
+  position: absolute;
+  top: 65px; /* Centers exactly on the 130px image */
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(10, 10, 30, 0.12);
+  z-index: 10;
+  color: #000;
+  transition: var(--transition-smooth);
+}
+
+.carouselLeftBtn {
+  left: 0px;
+}
+
+.carouselRightBtn {
+  right: 0px;
+}
+
+.carouselLeftBtn:hover,
+.carouselRightBtn:hover {
+  background-color: #f9f9f9;
+  transform: translateY(-50%) scale(1.05);
+}
+
+@media (max-width: 1024px) {
+  .carouselLeftBtn,
+  .carouselRightBtn {
+    display: none;
+  }
 }
 
 
@@ -184,13 +235,13 @@
   font-size: 40px;
   margin-bottom: 16px;
   letter-spacing: 2px;
-  color: #1a1a1a;
+  color: #ffffff;
   text-transform: uppercase;
 }
 
 .referralText {
   font-size: 14px;
-  color: #333;
+  color: #aaaaaa;
   margin-bottom: 32px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -199,8 +250,8 @@
 
 .referralBtn {
   display: inline-block;
-  background-color: #111;
-  color: #000;
+  background-color: #ffffff;
+  color: #000000;
   padding: 16px 40px;
   font-size: 13px;
   font-weight: 700;

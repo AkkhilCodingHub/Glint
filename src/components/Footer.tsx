@@ -54,7 +54,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <p className={styles.copyright}>&copy; Drip Project 2026</p>
+          <p className={styles.copyright}>&copy; Glint 2026</p>
         </div>
       </div>
     </footer>

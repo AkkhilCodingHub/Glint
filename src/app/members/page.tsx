@@ -7,7 +7,7 @@ export default function MembersPage() {
       <div className="container">
         <header className={styles.header}>
           <h1 className={styles.title}>THE MEMBERS CLUB</h1>
-          <p className={styles.subtitle}>Loyal to the vision. Exclusive access for the Drip community.</p>
+          <p className={styles.subtitle}>Loyal to the vision. Exclusive access for the Glint community.</p>
         </header>
 
         <section className={styles.content}>

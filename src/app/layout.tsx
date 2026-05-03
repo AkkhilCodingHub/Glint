@@ -18,7 +18,7 @@ const bayon = Bayon({
 });
 
 export const metadata: Metadata = {
-  title: "DRIP ESSENTIALS | GLINT",
+  title: "GLINT",
   description: "Exact replica of the luxury essentials collection.",
 };
 

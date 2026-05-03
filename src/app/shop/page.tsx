@@ -24,7 +24,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
     <div className={styles.shopPage}>
       <div className="container">
         <header className={styles.header}>
-          <h1 className={styles.title}>DRIP ESSENTIALS</h1>
+          <h1 className={styles.title}>GLINT ESSENTIALS</h1>
           
           <div className={styles.categoryPills}>
             {categories.map((cat) => (
