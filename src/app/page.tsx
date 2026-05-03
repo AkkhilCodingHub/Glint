@@ -23,13 +23,23 @@ export default function Home() {
       <section className={styles.hero}>
         <div className={styles.heroSlide}>
           <Image 
-            src="/catalog/sunny_widescreen_headroom.png" 
+            src="/catalog/sunny_ultra_widescreen.png" 
             alt="Hero" 
             fill 
             sizes="100vw"
             className={styles.heroImage}
             priority
           />
+          <div className={styles.heroOverlay}>
+            <div className="container">
+              <h2 className={styles.heroSubtitle}>FORTY FLIPPIN&apos; SALE</h2>
+              <h1 className={styles.heroTitle}>UPTO 40% OFF</h1>
+              <div className={styles.heroBtns}>
+                <Link href="/shop" className={styles.heroBtnSolid}>SHOP NOW</Link>
+                <Link href="/shop" className={styles.heroBtnOutline}>Drip Core Collection 1.0</Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

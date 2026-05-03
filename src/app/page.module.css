@@ -21,6 +21,58 @@
   opacity: 0.8;
 }
 
+.heroOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+.heroSubtitle {
+  font-family: var(--font-condensed);
+  font-size: 32px;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.heroTitle {
+  font-family: var(--font-condensed);
+  font-size: 48px;
+  color: #fff;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+}
+
+.heroBtns {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.heroBtnSolid {
+  background-color: #2a2a2a;
+  color: #fff;
+  padding: 16px 40px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: none;
+}
+
+.heroBtnOutline {
+  background-color: #fff;
+  color: #000;
+  padding: 16px 40px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: none;
+}
+
 
 
 /* 3. Categories */
