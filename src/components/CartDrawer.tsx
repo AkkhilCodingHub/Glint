@@ -4,13 +4,12 @@ import Image from 'next/image';
 import styles from './CartDrawer.module.css';
 import Drawer from './Drawer';
 import { useUI } from '@/context/UIContext';
-import { products } from '@/data/products';
+import { useCart } from '@/context/CartContext';
+import Link from 'next/link';
 
 export default function CartDrawer() {
   const { activeDrawer, closeDrawer } = useUI();
-  
-  // For demo, we'll just show the first product if the cart is "not empty"
-  const cartItems = products.slice(0, 1);
+  const { items, updateQuantity, removeFromCart, subtotal } = useCart();
 
   return (
     <Drawer 
@@ -20,10 +19,10 @@ export default function CartDrawer() {
       title="SHOPPING CART"
     >
       <div className={styles.cartContent}>
-        {cartItems.length > 0 ? (
+        {items.length > 0 ? (
           <>
             <div className={styles.itemList}>
-              {cartItems.map((item) => (
+              {items.map((item) => (
                 <div key={item.id} className={styles.item}>
                   <div className={styles.imageWrapper}>
                     <Image src={item.image} alt={item.name} fill sizes="80px" className={styles.image} />
@@ -33,44 +32,30 @@ export default function CartDrawer() {
                     <p className={styles.variant}>One Size / Default</p>
                     <div className={styles.priceRow}>
                       <div className={styles.quantity}>
-                        <button className={styles.qtyBtn}>-</button>
-                        <span>1</span>
-                        <button className={styles.qtyBtn}>+</button>
+                        <button className={styles.qtyBtn} onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
+                        <span>{item.quantity}</span>
+                        <button className={styles.qtyBtn} onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
                       </div>
-                      <span className={styles.price}>Rs. {item.price.toLocaleString()}</span>
+                      <span className={styles.price}>Rs. {(item.price * item.quantity).toLocaleString()}</span>
                     </div>
+                    <button className={styles.removeLink} onClick={() => removeFromCart(item.id)}>Remove</button>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className={styles.upsell}>
-              <h4 className={styles.upsellTitle}>You may also like</h4>
-              <div className={styles.upsellGrid}>
-                {products.slice(1, 3).map((p) => (
-                  <div key={p.id} className={styles.upsellItem}>
-                    <div className={styles.upsellImage}>
-                      <Image src={p.image} alt={p.name} fill sizes="120px" />
-                    </div>
-                    <div className={styles.upsellInfo}>
-                      <span className={styles.upsellName}>{p.name}</span>
-                      <span className={styles.upsellPrice}>Rs. {p.price.toLocaleString()}</span>
-                    </div>
-                    <button className={styles.addBtn}>+</button>
-                  </div>
-                ))}
-              </div>
-            </div>
-
             <div className={styles.footer}>
               <div className={styles.summaryRow}>
                 <span>Subtotal</span>
-                <span>Rs. {cartItems[0].price.toLocaleString()}</span>
+                <span>Rs. {subtotal.toLocaleString()}</span>
               </div>
               <p className={styles.taxInfo}>Tax included and shipping calculated at checkout</p>
-              <button className={styles.checkoutBtn}>CHECKOUT</button>
+              <Link href="/checkout" className={styles.checkoutBtn} onClick={closeDrawer}>
+                CHECKOUT
+              </Link>
             </div>
           </>
+
         ) : (
           <div className={styles.empty}>
             <p>Your cart is empty</p>

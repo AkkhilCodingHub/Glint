@@ -3,7 +3,7 @@ export interface Product {
   name: string;
   price: number;
   image: string;
-  category: 'Jewelry' | 'Perfumes' | 'Watches';
+  category: 'Jewelry' | 'Perfumes' | 'Watches' | 'Apparel';
   description: string;
   details?: string[];
 }

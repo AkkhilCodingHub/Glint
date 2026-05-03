@@ -6,6 +6,9 @@ import Footer from "@/components/Footer";
 import Drawers from "@/components/Drawers";
 import { UIProvider } from "@/context/UIContext";
 import { MembershipProvider } from "@/context/MembershipContext";
+import { CartProvider } from "@/context/CartContext";
+import { AuthProvider } from "@/context/AuthProvider";
+import MusicPlayer from "@/components/MusicPlayer";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -32,12 +35,17 @@ export default function RootLayout({
     <html lang="en" className={`${archivo.variable} ${bayon.variable}`}>
       <body suppressHydrationWarning>
         <UIProvider>
-          <MembershipProvider>
-            <Navbar />
-            <Drawers />
-            <main>{children}</main>
-            <Footer />
-          </MembershipProvider>
+          <AuthProvider>
+            <CartProvider>
+              <MembershipProvider>
+                <Navbar />
+                <Drawers />
+                <MusicPlayer />
+                <main>{children}</main>
+                <Footer />
+              </MembershipProvider>
+            </CartProvider>
+          </AuthProvider>
         </UIProvider>
       </body>
     </html>
