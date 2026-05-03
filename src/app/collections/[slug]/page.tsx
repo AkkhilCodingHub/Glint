@@ -21,6 +21,8 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
     'pendants': { title: 'PENDANTS', category: 'Jewelry' },
     'rings': { title: 'RINGS', category: 'Jewelry' },
     'all-apparel': { title: 'ALL APPAREL', category: 'Apparel' },
+    'glint-core-collection-1.0': { title: 'GLINT CORE 1.0', category: 'Apparel' },
+    'cult-classic': { title: 'CULT CLASSIC', category: 'Apparel' },
     't-shirts': { title: 'T-SHIRTS', category: 'Apparel' },
     'shirts': { title: 'SHIRTS', category: 'Apparel' },
     'hoodies': { title: 'HOODIES', category: 'Apparel' },

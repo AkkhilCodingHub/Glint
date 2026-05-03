@@ -1,0 +1,174 @@
+.container {
+  height: 100vh;
+  width: 100%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+  font-family: var(--font-condensed);
+}
+
+.auraWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(80px);
+  animation: pulse 4s infinite ease-in-out;
+}
+
+.aura:nth-child(2) {
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+  animation-delay: 1s;
+}
+
+.aura:nth-child(3) {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+  animation-delay: 2s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.auraPoints {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  animation: fadeInDown 1s ease;
+}
+
+.pointsLabel {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.number {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.pts {
+  font-size: 12px;
+  opacity: 0.4;
+}
+
+.title {
+  font-size: 84px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  margin: 0;
+  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.4) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: scaleUp 1.2s ease;
+}
+
+.subtitle {
+  font-size: 14px;
+  letter-spacing: 4px;
+  opacity: 0.5;
+  margin-bottom: 40px;
+  animation: fadeIn 2s ease;
+}
+
+.actions {
+  animation: fadeInUp 1.5s ease;
+}
+
+.backBtn {
+  padding: 16px 32px;
+  border: 1px solid #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.backBtn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.footer {
+  position: absolute;
+  bottom: 40px;
+  font-size: 10px;
+  letter-spacing: 5px;
+  opacity: 0.3;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.5; }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 48px;
+    letter-spacing: 6px;
+  }
+}

@@ -58,31 +58,42 @@ export default function NavDrawer() {
       <div className={styles.navContainer}>
         {/* Accordion Sections */}
         <div className={styles.accordionGroup}>
-          {Object.entries(sections).map(([key, section]) => (
-            <div key={key} className={styles.section}>
-              <button 
-                className={`${styles.sectionTitle} ${openSection === key ? styles.active : ''}`}
-                onClick={() => toggleSection(key)}
-              >
-                {section.title}
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={styles.chevron}><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-              {openSection === key && (
-                <div className={styles.links}>
-                  {section.links.map((link) => (
-                    <Link 
-                      key={link.name} 
-                      href={link.href} 
-                      className={styles.link}
-                      onClick={closeDrawer}
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+          {/* GLINT (Jewellery) - Keep as accordion */}
+          <div className={styles.section}>
+            <button 
+              className={`${styles.sectionTitle} ${openSection === 'jewellery' ? styles.active : ''}`}
+              onClick={() => toggleSection('jewellery')}
+            >
+              {sections.jewellery.title}
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={styles.chevron}><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            {openSection === 'jewellery' && (
+              <div className={styles.links}>
+                {sections.jewellery.links.map((link) => (
+                  <Link 
+                    key={link.name} 
+                    href={link.href} 
+                    className={styles.link}
+                    onClick={closeDrawer}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* GLINT APPAREL - Direct Link to Coming Soon */}
+          <div className={styles.section}>
+            <Link 
+              href="/apparel-coming-soon" 
+              className={styles.sectionTitle}
+              onClick={closeDrawer}
+            >
+              GLINT APPAREL (COMING SOON)
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={styles.arrow}><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </Link>
+          </div>
         </div>
 
         {/* Utility Links */}
@@ -101,8 +112,8 @@ export default function NavDrawer() {
 
         <div className={styles.footer}>
           <div className={styles.socials}>
-            <a href="#">INSTAGRAM</a>
-            <a href="#">FACEBOOK</a>
+            <a href="https://instagram.com/glint" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+            <a href="https://facebook.com/glint" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
           </div>
         </div>
       </div>

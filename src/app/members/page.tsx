@@ -1,13 +1,21 @@
+"use client";
+
 import styles from './members.module.css';
 import Link from 'next/link';
+import { useMembership } from '@/context/MembershipContext';
 
 export default function MembersPage() {
+  const { joinClub, memberCount } = useMembership();
+
   return (
     <div className={styles.page}>
       <div className="container">
         <header className={styles.header}>
           <h1 className={styles.title}>THE MEMBERS CLUB</h1>
           <p className={styles.subtitle}>Loyal to the vision. Exclusive access for the Glint community.</p>
+          {memberCount > 0 && (
+            <p className={styles.memberStatus}>AURA SECURED. Total members: {memberCount}</p>
+          )}
         </header>
 
         <section className={styles.content}>
@@ -27,7 +35,7 @@ export default function MembersPage() {
           </div>
           
           <div className={styles.actions}>
-            <button className={styles.mainBtn}>JOIN THE CLUB</button>
+            <button className={styles.mainBtn} onClick={joinClub}>JOIN THE CLUB</button>
             <p>Already a member? <Link href="/account/login">Log in here</Link></p>
           </div>
         </section>

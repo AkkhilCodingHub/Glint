@@ -23,8 +23,8 @@ export default function Footer() {
               <Link href="/contact">Contact Us</Link>
               <Link href="/shipping">Shipping Information</Link>
               <Link href="/track">Track My Order</Link>
-              <Link href="/returns">Start Your Return</Link>
-              <Link href="/policy">Return & Exchange Policy</Link>
+              <Link href="/returns">Start Your Exchange</Link>
+              <Link href="/policy">Exchange Policy</Link>
             </div>
           </div>
 

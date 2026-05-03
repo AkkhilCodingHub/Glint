@@ -96,3 +96,13 @@
   letter-spacing: 1px;
   opacity: 0.4;
 }
+
+.arrow {
+  opacity: 0.3;
+  transition: transform 0.3s ease;
+}
+
+.sectionTitle:hover .arrow {
+  transform: translateX(5px);
+  opacity: 1;
+}
