@@ -15,7 +15,7 @@ export async function POST(request: Request) {
         { name: 'Iced Cuban Link Chain', quantity: 1, price: 4999 },
         { name: 'Solitaire Diamond Ring', quantity: 1, price: 1999 }
       ],
-      total: '$6,998.00'
+      total: 'Rs. 6,998'
     };
 
     const pdfBuffer = generateInvoicePDF(mockOrderData);

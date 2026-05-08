@@ -109,9 +109,133 @@
   cursor: not-allowed;
 }
 
-.details p {
-  margin-bottom: 12px;
+.successPage {
+  padding: 100px 0;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.successCard {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  background-color: #050505;
+  border: 1px solid #111;
+  padding: 60px;
+  border-radius: 8px;
+}
+
+.successIcon {
+  color: #4caf50;
+  margin-bottom: 30px;
+}
+
+.orderId, .paymentId {
+  font-family: var(--font-condensed);
+  letter-spacing: 1px;
+  opacity: 0.6;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.successNote {
+  margin: 40px 0;
+  padding: 20px;
+  background-color: #0a0a0a;
+  border-radius: 4px;
+  border: 1px solid #111;
+}
+
+.successNote p {
+  margin: 5px 0;
   font-size: 14px;
+}
+
+.successActions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.continueBtn {
+  background-color: #fff;
+  color: #000;
+  padding: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.continueBtn:hover {
+  background-color: #ccc;
+}
+
+.adminLink {
+  color: #888;
+  font-size: 11px;
+  text-decoration: underline;
+  letter-spacing: 1px;
+}
+
+.addressForm {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  width: 100%;
+  background-color: #050505;
+  border: 1px solid #111;
+  color: #fff;
+  padding: 12px 16px;
+  font-size: 14px;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #333;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.paymentSelection {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #111;
+}
+
+.subTitle {
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.paymentOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #050505;
+  padding: 16px;
+  border: 1px solid #111;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.paymentOption input {
+  accent-color: #fff;
 }
 
 .note {

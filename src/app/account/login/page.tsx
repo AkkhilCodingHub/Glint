@@ -104,6 +104,12 @@ export default function LoginPage() {
             </div>
           )}
           
+          <div style={{ marginTop: '40px', paddingTop: '20px', borderTop: '1px solid #eee', textAlign: 'center' }}>
+            <h3 style={{ fontSize: '13px', letterSpacing: '2px', marginBottom: '10px' }}>THE MEMBERS CLUB</h3>
+            <p style={{ fontSize: '12px', opacity: 0.6, marginBottom: '15px' }}>Looking to secure your AURA and join our community? Membership is separate from store accounts.</p>
+            <a href="/members" style={{ fontSize: '12px', fontWeight: 'bold', textDecoration: 'underline' }}>JOIN THE CLUB</a>
+          </div>
+
           <p style={{ marginTop: '20px', textAlign: 'center', fontSize: '14px', opacity: 0.6 }}>
             Don&apos;t have an account? <a href="#" style={{ textDecoration: 'underline' }}>Create one</a>
           </p>

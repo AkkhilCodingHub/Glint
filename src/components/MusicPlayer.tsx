@@ -5,29 +5,23 @@ import styles from './MusicPlayer.module.css';
 
 export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [hasStarted, setHasStarted] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
-  const toggleMusic = () => {
-    if (!hasStarted) {
-      setHasStarted(true);
-      setIsPlaying(true);
-      return;
+  useEffect(() => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.play().catch(e => console.log("Audio play blocked", e));
+      } else {
+        audioRef.current.pause();
+      }
     }
-
-    const command = isPlaying ? 'pauseVideo' : 'playVideo';
-    iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: 'command', func: command, args: [] }),
-      '*'
-    );
-    setIsPlaying(!isPlaying);
-  };
+  }, [isPlaying]);
 
   return (
     <div className={styles.playerContainer}>
       <button 
         className={`${styles.musicBtn} ${isPlaying ? styles.playing : ''}`} 
-        onClick={toggleMusic}
+        onClick={() => setIsPlaying(!isPlaying)}
         title={isPlaying ? "Pause Music" : "Play Music"}
       >
         {isPlaying ? (
@@ -44,17 +38,15 @@ export default function MusicPlayer() {
       </button>
 
       <div className={styles.songInfo}>
-        Now Playing: GLINT VIBES
+        Now Playing: GLINT VIBES (Local)
       </div>
 
-      {hasStarted && (
-        <iframe
-          ref={iframeRef}
-          className={styles.iframeHidden}
-          src={`https://www.youtube.com/embed/N6xMg5CzJLI?enablejsapi=1&autoplay=1&loop=1&playlist=N6xMg5CzJLI&controls=0&modestbranding=1`}
-          allow="autoplay; encrypted-media"
-        ></iframe>
-      )}
+      <audio
+        ref={audioRef}
+        src="/music/background.mp3"
+        loop
+        preload="auto"
+      />
     </div>
   );
 }

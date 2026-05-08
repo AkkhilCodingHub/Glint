@@ -5,7 +5,8 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 interface MembershipContextType {
   memberCount: number;
   auraPoints: number;
-  joinClub: () => void;
+  isMember: boolean;
+  joinClub: (email: string, phone: string) => void;
 }
 
 const MembershipContext = createContext<MembershipContextType | undefined>(undefined);
@@ -13,20 +14,16 @@ const MembershipContext = createContext<MembershipContextType | undefined>(undef
 export function MembershipProvider({ children }: { children: React.ReactNode }) {
   const [memberCount, setMemberCount] = useState(0);
   const [auraPoints, setAuraPoints] = useState(0);
+  const [memberInfo, setMemberInfo] = useState<{ email: string; phone: string } | null>(null);
 
-  useEffect(() => {
-    // Initial animation for aura points if they were to load from somewhere
-    // For now just 0
-  }, []);
-
-  const joinClub = () => {
+  const joinClub = (email: string, phone: string) => {
     setMemberCount(prev => prev + 1);
-    // Increase aura points by a "large" amount for visual impact
+    setMemberInfo({ email, phone });
     setAuraPoints(prev => prev + 1000 + Math.floor(Math.random() * 500));
   };
 
   return (
-    <MembershipContext.Provider value={{ memberCount, auraPoints, joinClub }}>
+    <MembershipContext.Provider value={{ memberCount, auraPoints, isMember: !!memberInfo, joinClub }}>
       {children}
     </MembershipContext.Provider>
   );

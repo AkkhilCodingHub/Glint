@@ -9,6 +9,7 @@ import { MembershipProvider } from "@/context/MembershipContext";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthProvider";
 import MusicPlayer from "@/components/MusicPlayer";
+import Script from "next/script";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -43,6 +44,7 @@ export default function RootLayout({
                 <MusicPlayer />
                 <main>{children}</main>
                 <Footer />
+                <Script src="https://checkout.razorpay.com/v1/checkout.js" />
               </MembershipProvider>
             </CartProvider>
           </AuthProvider>

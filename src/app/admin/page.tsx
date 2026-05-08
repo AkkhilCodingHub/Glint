@@ -4,10 +4,10 @@ import styles from './admin.module.css';
 import { useState } from 'react';
 
 const mockOrders = [
-  { id: 'ORD-2026-001', customer: 'Alex Johnson', date: 'May 03, 2026', total: '$149.00', status: 'PAID' },
-  { id: 'ORD-2026-002', customer: 'Sarah Williams', date: 'May 03, 2026', total: '$299.00', status: 'PENDING' },
-  { id: 'ORD-2026-003', customer: 'Michael Chen', date: 'May 02, 2026', total: '$89.00', status: 'PAID' },
-  { id: 'ORD-2026-004', customer: 'Emma Davis', date: 'May 01, 2026', total: '$450.00', status: 'PAID' },
+  { id: 'ORD-2026-001', customer: 'Alex Johnson', date: 'May 03, 2026', total: 'Rs. 14,900', status: 'PAID' },
+  { id: 'ORD-2026-002', customer: 'Sarah Williams', date: 'May 03, 2026', total: 'Rs. 29,900', status: 'PENDING' },
+  { id: 'ORD-2026-003', customer: 'Michael Chen', date: 'May 02, 2026', total: 'Rs. 8,900', status: 'PAID' },
+  { id: 'ORD-2026-004', customer: 'Emma Davis', date: 'May 01, 2026', total: 'Rs. 45,000', status: 'PAID' },
 ];
 
 export default function AdminDashboard() {
@@ -55,21 +55,40 @@ export default function AdminDashboard() {
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Total Revenue</div>
-          <div className={styles.statValue}>$12,450.00</div>
+          <div className={styles.statValue}>Rs. 12,45,000</div>
+          <div className={styles.statTrend} style={{ color: '#4caf50' }}>+12.5% this month</div>
         </div>
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Orders Today</div>
           <div className={styles.statValue}>24</div>
+          <div className={styles.statTrend} style={{ color: '#4caf50' }}>+4 vs yesterday</div>
         </div>
         <div className={styles.statCard}>
-          <div className={styles.statLabel}>Active Customers</div>
-          <div className={styles.statValue}>1,204</div>
+          <div className={styles.statLabel}>Razorpay Status</div>
+          <div className={styles.statValue} style={{ color: '#4caf50', fontSize: '18px' }}>● LIVE</div>
+          <div className={styles.statTrend}>Key: rzp_live_...</div>
         </div>
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Pending Orders</div>
           <div className={styles.statValue}>8</div>
+          <div className={styles.statTrend} style={{ color: '#f44336' }}>Requires attention</div>
         </div>
       </div>
+
+      <section className={styles.chartSection}>
+        <div className={styles.chartHeader}>
+          <h2 className={styles.sectionTitle}>Revenue Trend</h2>
+          <div className={styles.chartPeriod}>Last 7 Days</div>
+        </div>
+        <div className={styles.mockChart}>
+          {[40, 70, 45, 90, 65, 80, 95].map((height, i) => (
+            <div key={i} className={styles.chartBarWrapper}>
+              <div className={styles.chartBar} style={{ height: `${height}%` }}></div>
+              <span className={styles.chartDay}>{['M', 'T', 'W', 'T', 'F', 'S', 'S'][i]}</span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className={styles.tableSection}>
         <h2 className={styles.sectionTitle}>Recent Orders</h2>

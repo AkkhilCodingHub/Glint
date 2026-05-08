@@ -4,6 +4,8 @@ import autoTable from 'jspdf-autotable';
 export const generateInvoicePDF = (order: {
   id: string;
   customer: string;
+  address?: string;
+  phone?: string;
   date: string;
   items: Array<{ name: string; quantity: number; price: number }>;
   total: string;
@@ -28,17 +30,23 @@ export const generateInvoicePDF = (order: {
 
   // Billing Info
   doc.setFontSize(12);
-  doc.text('BILL TO:', 20, 50);
+  doc.text('SHIP TO:', 20, 50);
   doc.setFontSize(10);
   doc.text(order.customer, 20, 56);
-  doc.text('India', 20, 61); // Generic placeholder
+  if (order.address) {
+    const splitAddress = doc.splitTextToSize(order.address, 70);
+    doc.text(splitAddress, 20, 61);
+  }
+  if (order.phone) {
+    doc.text(`Phone: ${order.phone}`, 20, 75);
+  }
 
   // Items Table
   const tableRows = order.items.map(item => [
     item.name,
     item.quantity.toString(),
-    `$${item.price.toFixed(2)}`,
-    `$${(item.quantity * item.price).toFixed(2)}`
+    `Rs. ${item.price.toLocaleString()}`,
+    `Rs. ${(item.quantity * item.price).toLocaleString()}`
   ]);
 
   autoTable(doc, {

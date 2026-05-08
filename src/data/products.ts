@@ -5,10 +5,31 @@ export interface Product {
   image: string;
   category: 'Jewelry' | 'Perfumes' | 'Watches' | 'Apparel';
   description: string;
+  isEarlyAccess?: boolean;
   details?: string[];
 }
 
 export const products: Product[] = [
+  {
+    id: '7',
+    name: 'EXCLUSIVE: Glint "AURA" Pendant',
+    price: 8999,
+    image: '/catalog/WhatsApp Image 2026-04-29 at 10.46.35 PM.jpeg',
+    category: 'Jewelry',
+    description: 'A limited edition pendant reserved for our most loyal members. Represents the pinnacle of Glint craftsmanship.',
+    isEarlyAccess: true,
+    details: ['Solid Silver Base', 'Custom Aura Engraving', 'Member Exclusive Numbering']
+  },
+  {
+    id: '8',
+    name: 'MEMBERS ONLY: Onyx Wristlet',
+    price: 4500,
+    image: '/catalog/WhatsApp Image 2026-04-29 at 10.46.50 PM (1).jpeg',
+    category: 'Jewelry',
+    description: 'Deep black onyx beads paired with a polished silver Glint charm.',
+    isEarlyAccess: true,
+    details: ['Genuine Onyx Stones', 'Elastic Comfort Fit', 'Limited Run']
+  },
   {
     id: '1',
     name: 'Iced Cuban Link Chain',
@@ -49,7 +70,7 @@ export const products: Product[] = [
     id: '5',
     name: 'Midnight Bloom Perfume',
     price: 5999,
-    image: '/catalog/WhatsApp Image 2026-04-29 at 10.47.04 PM (1).jpeg', // Placeholder jewelry image for now
+    image: '/catalog/WhatsApp Image 2026-04-29 at 10.47.04 PM (1).jpeg',
     category: 'Perfumes',
     description: 'A sophisticated blend of floral and woody notes, designed to leave a lasting impression.',
     details: ['Top Notes: Jasmine, Saffron', 'Heart Notes: Amberwood, Ambergris', 'Base Notes: Fir Resin, Cedar']

@@ -1,6 +1,8 @@
 .page {
-  background-color: #ffffff;
+  background-color: #000;
+  color: #fff;
   padding: 100px 0;
+  min-height: 80vh;
 }
 
 .header {
@@ -20,6 +22,34 @@
   opacity: 0.6;
 }
 
+.successState {
+  margin-top: 40px;
+  padding: 30px;
+  background-color: #050505;
+  border: 1px solid #111;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.memberStatus {
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.welcomeText {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
 .benefitGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -28,10 +58,11 @@
 }
 
 .card {
-  background-color: #f9f9f9;
+  background-color: #050505;
   padding: 60px 40px;
   text-align: center;
-  border: 1px solid #e5e5e5;
+  border: 1px solid #111;
+  border-radius: 8px;
 }
 
 .card h3 {
@@ -46,31 +77,67 @@
   opacity: 0.6;
 }
 
-.actions {
-  text-align: center;
+.joinForm {
+  max-width: 500px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 24px;
 }
 
-.mainBtn {
-  background-color: #000;
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inputGroup input {
+  background-color: #050505;
+  border: 1px solid #111;
   color: #fff;
-  padding: 18px 60px;
+  padding: 16px;
+  font-size: 14px;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.mainBtn {
+  background-color: #fff;
+  color: #000;
+  border: none;
+  padding: 20px;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.actions p {
-  font-size: 14px;
+.mainBtn:hover {
+  background-color: #ccc;
+}
+
+.loginHint {
+  font-size: 13px;
   opacity: 0.6;
+  text-align: center;
 }
 
-.actions a {
+.loginHint a {
+  color: #fff;
   text-decoration: underline;
-  opacity: 1;
+}
+
+.membershipDisclaimer {
+  margin-top: 20px;
+  text-align: center;
+  opacity: 0.4;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @media (max-width: 1024px) {

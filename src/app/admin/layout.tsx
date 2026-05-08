@@ -1,40 +1,75 @@
+"use client";
+
 import styles from './admin.module.css';
 import Link from 'next/link';
-
-export const metadata = {
-  title: 'GLINT | Admin Dashboard',
-  description: 'Admin panel for managing Glint orders and inventory.',
-};
+import { usePathname } from 'next/navigation';
 
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+
   return (
     <div className={styles.adminContainer}>
       <aside className={styles.sidebar}>
         <div className={styles.logo}>GLINT ADMIN</div>
         <nav className={styles.nav}>
-          <Link href="/admin" className={`${styles.navItem} ${styles.navItemActive}`}>
+          <Link 
+            href="/admin" 
+            className={`${styles.navItem} ${pathname === '/admin' ? styles.navItemActive : ''}`}
+          >
             Dashboard
           </Link>
-          <Link href="#" className={styles.navItem}>
+          <Link 
+            href="/admin/orders" 
+            className={`${styles.navItem} ${pathname === '/admin/orders' ? styles.navItemActive : ''}`}
+          >
             Orders
           </Link>
-          <Link href="#" className={styles.navItem}>
+          <Link 
+            href="/admin/products" 
+            className={`${styles.navItem} ${pathname === '/admin/products' ? styles.navItemActive : ''}`}
+          >
             Products
           </Link>
-          <Link href="#" className={styles.navItem}>
+          <Link 
+            href="/admin/customers" 
+            className={`${styles.navItem} ${pathname === '/admin/customers' ? styles.navItemActive : ''}`}
+          >
             Customers
           </Link>
-          <Link href="#" className={styles.navItem}>
-            Settings
+          <Link href="/members" className={styles.navItem}>
+            Members Club
+          </Link>
+          <Link href="/" className={styles.navItem}>
+            View Website
           </Link>
         </nav>
+        <div className={styles.sidebarFooter}>
+          <button className={styles.logoutBtn}>Logout</button>
+        </div>
       </aside>
       <main className={styles.mainContent}>
-        {children}
+        <header className={styles.adminTopBar}>
+          <div className={styles.searchContainer}>
+            <input type="text" placeholder="Global search..." className={styles.topSearch} />
+          </div>
+          <div className={styles.topActions}>
+            <div className={styles.notificationBell}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <span className={styles.badge}>2</span>
+            </div>
+            <div className={styles.adminProfile}>
+              <div className={styles.avatar}>A</div>
+              <span>Admin</span>
+            </div>
+          </div>
+        </header>
+        <div className={styles.pageContent}>
+          {children}
+        </div>
       </main>
     </div>
   );
