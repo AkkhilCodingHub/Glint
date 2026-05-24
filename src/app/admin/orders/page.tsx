@@ -12,6 +12,21 @@ const mockAllOrders = [
 ];
 
 export default function AdminOrders() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('All Status');
+
+  const handleExport = () => {
+    alert('Exporting order data to CSV...');
+    // Real implementation would use something like json2csv
+  };
+
+  const filteredOrders = mockAllOrders.filter(order => {
+    const matchesSearch = order.id.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                         order.customer.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesStatus = statusFilter === 'All Status' || order.status === statusFilter.toUpperCase();
+    return matchesSearch && matchesStatus;
+  });
+
   return (
     <>
       <header className={styles.header}>
@@ -20,15 +35,25 @@ export default function AdminOrders() {
 
       <section className={styles.tableSection}>
         <div className={styles.tableControls}>
-          <input type="text" placeholder="Search orders..." className={styles.searchBar} />
+          <input 
+            type="text" 
+            placeholder="Search orders (ID or Name)..." 
+            className={styles.searchBar} 
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
           <div style={{ display: 'flex', gap: '8px' }}>
-            <select className={styles.filterSelect}>
+            <select 
+              className={styles.filterSelect}
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
               <option>All Status</option>
               <option>Paid</option>
               <option>Pending</option>
               <option>Cancelled</option>
             </select>
-            <button className={styles.actionBtn}>Export CSV</button>
+            <button className={styles.actionBtn} onClick={handleExport}>Export CSV</button>
           </div>
         </div>
 
@@ -46,7 +71,7 @@ export default function AdminOrders() {
             </tr>
           </thead>
           <tbody>
-            {mockAllOrders.map((order) => (
+            {filteredOrders.map((order) => (
               <tr key={order.id}>
                 <td>{order.id}</td>
                 <td>{order.customer}</td>
@@ -72,6 +97,9 @@ export default function AdminOrders() {
             ))}
           </tbody>
         </table>
+        {filteredOrders.length === 0 && (
+          <div className={styles.emptyState}>No orders found matching your criteria.</div>
+        )}
       </section>
     </>
   );

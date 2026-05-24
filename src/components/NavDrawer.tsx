@@ -4,9 +4,11 @@ import Link from 'next/link';
 import styles from './NavDrawer.module.css';
 import Drawer from './Drawer';
 import { useUI } from '@/context/UIContext';
+import { useSession } from 'next-auth/react';
 import { useState } from 'react';
 
 export default function NavDrawer() {
+  const { data: session } = useSession();
   const { activeDrawer, closeDrawer } = useUI();
   const [openSection, setOpenSection] = useState<string | null>('jewellery');
 
@@ -41,10 +43,14 @@ export default function NavDrawer() {
   };
 
   const utilityLinks = [
-    { name: 'Login / Register', href: '/account/login' },
+    { 
+      name: session ? 'My Account' : 'Login / Register', 
+      href: session ? '/account' : '/account/login' 
+    },
     { name: 'Members Club', href: '/members' },
+    { name: 'Wishlist', href: '/account/wishlist' },
     { name: 'Contact', href: '/contact' },
-    { name: 'Track Order', href: '/track-order' },
+    { name: 'Track Order', href: '/account' }, // Pointing to account for tracking
     { name: 'FAQ', href: '/faq' },
   ];
 

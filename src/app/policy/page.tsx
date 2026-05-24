@@ -1,23 +1,24 @@
-import styles from './legal.module.css';
+import LegalLayout from '@/components/LegalLayout';
 
 export default function PolicyPage() {
-  return (
-    <div className={styles.page}>
-      <div className="container">
-        <header className={styles.header}>
-          <h1 className={styles.title}>EXCHANGE POLICY</h1>
-        </header>
-        <section className={styles.content}>
-          <div className={styles.section}>
-            <h2>Eligibility</h2>
-            <p>To be eligible for an exchange, your item must be in the same condition that you received it, unworn or unused, with tags, and in its original packaging. Exchange requests must be made within 7 days of delivery.</p>
-          </div>
-          <div className={styles.section}>
-            <h2>Exchanges</h2>
-            <p>To initiate an exchange, please use our online portal. Once your request is approved and the original item is received and inspected, we will process the exchange and ship out your new selection.</p>
-          </div>
-        </section>
-      </div>
-    </div>
+  const content = (
+    <>
+      <p>At GLINT, we strive for excellence in every piece we create. If you are not entirely satisfied with your purchase, we are here to help with our exchange policy.</p>
+      
+      <h2>EXCHANGE WINDOW</h2>
+      <p>You have 7 days from the date of delivery to initiate an exchange for your items. All items must be in their original, unworn condition with all tags and packaging intact.</p>
+      
+      <h2>ELIGIBILITY</h2>
+      <ul>
+        <li>Items must not have been worn, used, or altered.</li>
+        <li>Custom-made or personalized items are not eligible for exchange.</li>
+        <li>Proof of purchase is required for all exchanges.</li>
+      </ul>
+
+      <h2>PROCESS</h2>
+      <p>To start an exchange, please visit our &quot;Start Your Exchange&quot; page or contact our support team at neota.pvt.ltd@gmail.com. Once your request is approved, you will receive instructions on how to send your item back to us.</p>
+    </>
   );
+
+  return <LegalLayout title="EXCHANGE POLICY" content={content} />;
 }

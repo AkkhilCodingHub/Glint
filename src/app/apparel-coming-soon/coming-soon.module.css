@@ -107,6 +107,7 @@
   margin: 0;
   background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.4) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: scaleUp 1.2s ease;
 }

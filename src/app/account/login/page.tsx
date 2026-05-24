@@ -9,9 +9,13 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const handleAdminLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
+    setError('');
     const res = await signIn('credentials', {
       email,
       password,
@@ -19,6 +23,30 @@ export default function LoginPage() {
       redirect: true,
     });
     if (res?.error) setError('Invalid admin credentials');
+    setIsLoading(false);
+  };
+
+  const handleConsumerLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError('');
+    const res = await signIn('credentials', {
+      email,
+      password,
+      callbackUrl: '/account',
+      redirect: false,
+    });
+    if (res?.error) {
+      setError('Invalid email or password');
+    } else {
+      window.location.href = '/account';
+    }
+    setIsLoading(false);
+  };
+
+  const handleGoogleLogin = async () => {
+    setIsGoogleLoading(true);
+    await signIn('google', { callbackUrl: '/account' });
   };
 
   return (
@@ -64,15 +92,27 @@ export default function LoginPage() {
                 style={{ padding: '12px', border: '1px solid #000' }} 
                 required
               />
-              {error && <p style={{ color: 'red', fontSize: '12px' }}>{error}</p>}
-              <button type="submit" style={{ backgroundColor: '#000', color: '#fff', padding: '16px', fontWeight: 'bold' }}>
-                ADMIN SIGN IN
+              {error && <p style={{ color: 'red', fontSize: '12px', margin: '0' }}>{error}</p>}
+              <button 
+                type="submit" 
+                disabled={isLoading}
+                style={{ 
+                  backgroundColor: '#000', 
+                  color: '#fff', 
+                  padding: '16px', 
+                  fontWeight: 'bold',
+                  opacity: isLoading ? 0.7 : 1,
+                  cursor: isLoading ? 'not-allowed' : 'pointer'
+                }}
+              >
+                {isLoading ? 'SIGNING IN...' : 'ADMIN SIGN IN'}
               </button>
             </form>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <button 
-                onClick={() => signIn('google', { callbackUrl: '/' })}
+                onClick={handleGoogleLogin}
+                disabled={isGoogleLoading}
                 style={{ 
                   backgroundColor: '#fff', 
                   color: '#000', 
@@ -82,10 +122,12 @@ export default function LoginPage() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '10px'
+                  gap: '10px',
+                  opacity: isGoogleLoading ? 0.7 : 1,
+                  cursor: isGoogleLoading ? 'not-allowed' : 'pointer'
                 }}
               >
-                SIGN IN WITH GOOGLE
+                {isGoogleLoading ? 'SIGNING IN...' : 'SIGN IN WITH GOOGLE'}
               </button>
               
               <div style={{ display: 'flex', alignItems: 'center', margin: '10px 0' }}>
@@ -94,11 +136,37 @@ export default function LoginPage() {
                 <div style={{ flex: 1, height: '1px', backgroundColor: '#eee' }}></div>
               </div>
 
-              <form style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <input type="email" placeholder="Email" style={{ padding: '12px', border: '1px solid #000' }} />
-                <input type="password" placeholder="Password" style={{ padding: '12px', border: '1px solid #000' }} />
-                <button type="button" style={{ backgroundColor: '#000', color: '#fff', padding: '16px', fontWeight: 'bold' }}>
-                  SIGN IN
+              <form onSubmit={handleConsumerLogin} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                <input 
+                  type="email" 
+                  placeholder="Email" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  style={{ padding: '12px', border: '1px solid #000' }} 
+                  required
+                />
+                <input 
+                  type="password" 
+                  placeholder="Password" 
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={{ padding: '12px', border: '1px solid #000' }} 
+                  required
+                />
+                {error && <p style={{ color: 'red', fontSize: '12px', margin: '0' }}>{error}</p>}
+                <button 
+                  type="submit" 
+                  disabled={isLoading}
+                  style={{ 
+                    backgroundColor: '#000', 
+                    color: '#fff', 
+                    padding: '16px', 
+                    fontWeight: 'bold',
+                    opacity: isLoading ? 0.7 : 1,
+                    cursor: isLoading ? 'not-allowed' : 'pointer'
+                  }}
+                >
+                  {isLoading ? 'SIGNING IN...' : 'SIGN IN'}
                 </button>
               </form>
             </div>

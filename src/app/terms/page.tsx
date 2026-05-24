@@ -1,11 +1,12 @@
-import styles from './legal.module.css';
+import LegalLayout from '@/components/LegalLayout';
+
 export default function TermsPage() {
-  return (
-    <div className={styles.page}>
-      <div className="container">
-        <h1 className={styles.title}>TERMS OF BUSINESS</h1>
-        <p style={{ marginTop: '40px', opacity: 0.6 }}>By using our site, you agree to the following terms and conditions.</p>
-      </div>
-    </div>
+  const content = (
+    <>
+      <p>This is the terms of business page for GLINT. We are currently updating our documentation to provide you with the most accurate information.</p>
+      <p>For immediate assistance, please contact our support team at neota.pvt.ltd@gmail.com.</p>
+    </>
   );
+
+  return <LegalLayout title='TERMS OF BUSINESS' content={content} />;
 }

@@ -8,6 +8,7 @@ import { UIProvider } from "@/context/UIContext";
 import { MembershipProvider } from "@/context/MembershipContext";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthProvider";
+import { WishlistProvider } from "@/context/WishlistContext";
 import MusicPlayer from "@/components/MusicPlayer";
 import Script from "next/script";
 
@@ -23,8 +24,8 @@ const bayon = Bayon({
 });
 
 export const metadata: Metadata = {
-  title: "GLINT",
-  description: "Exact replica of the luxury essentials collection.",
+  title: "GLINT | Premium Accessories & Apparel",
+  description: "Discover exclusive jewelry, watches, perfumes, and apparel at GLINT. Elevate your aura with our curated luxury collections. Join the Members Club for exclusive drops.",
 };
 
 export default function RootLayout({
@@ -38,14 +39,16 @@ export default function RootLayout({
         <UIProvider>
           <AuthProvider>
             <CartProvider>
-              <MembershipProvider>
-                <Navbar />
-                <Drawers />
-                <MusicPlayer />
-                <main>{children}</main>
-                <Footer />
-                <Script src="https://checkout.razorpay.com/v1/checkout.js" />
-              </MembershipProvider>
+              <WishlistProvider>
+                <MembershipProvider>
+                  <Navbar />
+                  <Drawers />
+                  <MusicPlayer />
+                  <main>{children}</main>
+                  <Footer />
+                  <Script src="https://checkout.razorpay.com/v1/checkout.js" />
+                </MembershipProvider>
+              </WishlistProvider>
             </CartProvider>
           </AuthProvider>
         </UIProvider>

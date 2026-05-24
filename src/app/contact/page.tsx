@@ -1,91 +1,58 @@
-import styles from './contact.module.css';
+"use client";
+
+import styles from '@/components/legal.module.css';
+import { useState } from 'react';
 
 export default function ContactPage() {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
   return (
-    <div className={styles.contactPage}>
+    <div className={styles.page}>
       <div className="container">
         <header className={styles.header}>
-          <h1 className={styles.title}>Contact Us</h1>
-          <p className={styles.subtitle}>
-            At Glint, we are committed to delivering a seamless and sophisticated shopping experience. Whether you have inquiries about our collections, need assistance with your order, or require personalized guidance, our team is always ready to assist you.
-          </p>
+          <h1 className={styles.title}>CONTACT US</h1>
         </header>
-
         <div className={styles.content}>
-          <div className={styles.textSection}>
-            <p>
-              We specialize in curated luxury essentials, including artificial jewelry, premium perfumes, and elegant watches, crafted to complement a modern and refined lifestyle.
-            </p>
-            
-            <hr className={styles.divider} />
-            
-            <div className={styles.section}>
-              <h2>Get in Touch</h2>
-              <div className={styles.infoBlock}>
-                <h3>Email</h3>
-                <p>bajwasunny902@gmail.com</p>
+          {submitted ? (
+            <div style={{ textAlign: 'center', padding: '40px' }}>
+              <h2>MESSAGE RECEIVED</h2>
+              <p>Thank you for reaching out. A member of our concierge team will contact you shortly.</p>
+              <button 
+                onClick={() => setSubmitted(false)}
+                style={{ backgroundColor: '#000', color: '#fff', padding: '12px 24px', border: 'none', cursor: 'pointer', marginTop: '20px' }}
+              >
+                SEND ANOTHER MESSAGE
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '500px', margin: '0 auto' }}>
+              <p style={{ textAlign: 'center', marginBottom: '30px' }}>For inquiries regarding orders, collaborations, or general information, please use the form below.</p>
+              
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label style={{ fontSize: '12px', fontWeight: 'bold' }}>FULL NAME</label>
+                <input type="text" required style={{ padding: '12px', border: '1px solid #eee' }} />
               </div>
-              <div className={styles.infoBlock}>
-                <h3>Phone</h3>
-                <p>+91 98175 24135</p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label style={{ fontSize: '12px', fontWeight: 'bold' }}>EMAIL ADDRESS</label>
+                <input type="email" required style={{ padding: '12px', border: '1px solid #eee' }} />
               </div>
-            </div>
 
-            <hr className={styles.divider} />
-
-            <div className={styles.section}>
-              <h2>Connect with Us</h2>
-              <p>Stay connected and explore our latest arrivals, exclusive collections, and style inspirations on Instagram:</p>
-              <div className={styles.infoBlock}>
-                <h3>Instagram</h3>
-                <p>@glintofficial</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label style={{ fontSize: '12px', fontWeight: 'bold' }}>MESSAGE</label>
+                <textarea required rows={5} style={{ padding: '12px', border: '1px solid #eee', resize: 'none' }}></textarea>
               </div>
-            </div>
 
-            <hr className={styles.divider} />
-
-            <div className={styles.section}>
-              <h2>Customer Assistance</h2>
-              <p>
-                Our support team strives to respond promptly to all queries. For any assistance related to products, orders, or general information, please feel free to reach out via email or phone. Your satisfaction is our priority.
-              </p>
-            </div>
-
-            <hr className={styles.divider} />
-
-            <div className={styles.section}>
-              <h2>Business Hours</h2>
-              <p>Monday – Saturday: 10:00 AM – 7:00 PM</p>
-              <p>Sunday: Closed</p>
-            </div>
-
-            <hr className={styles.divider} />
-
-            <div className={styles.section}>
-              <h2>Our Commitment</h2>
-              <p>
-                At Glint, we believe in delivering more than just products — we offer an experience defined by quality, elegance, and trust. Every piece reflects our dedication to luxury, style, and customer satisfaction.
-              </p>
-            </div>
-          </div>
-
-          <div className={styles.formContainer}>
-            <div className={styles.formBox}>
-              <h2 className={styles.formTitle}>Send a Message</h2>
-              <form className={styles.form}>
-                <div className={styles.inputGroup}>
-                  <input type="text" placeholder="Name" className={styles.input} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <input type="email" placeholder="Email" className={styles.input} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <textarea placeholder="Message" className={styles.textarea}></textarea>
-                </div>
-                <button type="button" className="primary-button" style={{ width: '100%' }}>SUBMIT</button>
-              </form>
-            </div>
-          </div>
+              <button type="submit" style={{ backgroundColor: '#000', color: '#fff', padding: '16px', border: 'none', fontWeight: 'bold', letterSpacing: '1px', cursor: 'pointer' }}>
+                SUBMIT INQUIRY
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </div>

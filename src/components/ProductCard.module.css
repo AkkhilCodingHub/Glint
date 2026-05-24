@@ -132,3 +132,39 @@
 .locked:hover .image {
   transform: none;
 }
+.wishlistBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.3s ease;
+  color: #000;
+  backdrop-filter: blur(4px);
+}
+
+.wishlistBtn:hover {
+  transform: scale(1.1);
+  background-color: #fff;
+}
+
+.inWishlist {
+  color: var(--price-red);
+}
+
+@media (max-width: 768px) {
+  .wishlistBtn {
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+  }
+}

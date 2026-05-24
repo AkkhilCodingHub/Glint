@@ -3,6 +3,7 @@
 import styles from './admin.module.css';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { signOut, useSession } from 'next-auth/react';
 
 export default function AdminLayout({
   children,
@@ -10,6 +11,9 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const { data: session } = useSession();
+  const userName = session?.user?.name || 'Admin';
+  const userInitial = userName.charAt(0).toUpperCase();
 
   return (
     <div className={styles.adminContainer}>
@@ -40,7 +44,10 @@ export default function AdminLayout({
           >
             Customers
           </Link>
-          <Link href="/members" className={styles.navItem}>
+          <Link 
+            href="/admin/members" 
+            className={`${styles.navItem} ${pathname === '/admin/members' ? styles.navItemActive : ''}`}
+          >
             Members Club
           </Link>
           <Link href="/" className={styles.navItem}>
@@ -48,7 +55,7 @@ export default function AdminLayout({
           </Link>
         </nav>
         <div className={styles.sidebarFooter}>
-          <button className={styles.logoutBtn}>Logout</button>
+          <button className={styles.logoutBtn} onClick={() => signOut({ callbackUrl: '/account/login' })}>Logout</button>
         </div>
       </aside>
       <main className={styles.mainContent}>
@@ -62,8 +69,8 @@ export default function AdminLayout({
               <span className={styles.badge}>2</span>
             </div>
             <div className={styles.adminProfile}>
-              <div className={styles.avatar}>A</div>
-              <span>Admin</span>
+              <div className={styles.avatar}>{userInitial}</div>
+              <span>{userName}</span>
             </div>
           </div>
         </header>

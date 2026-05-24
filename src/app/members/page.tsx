@@ -39,8 +39,17 @@ export default function MembersPage() {
           <p className={styles.subtitle}>Loyal to the vision. Exclusive access for the Glint community.</p>
           {isMember && (
             <div className={styles.successState}>
-              <p className={styles.memberStatus}>AURA SECURED: {auraPoints.toLocaleString()} PTS</p>
-              <p className={styles.welcomeText}>Welcome to the club. You are member #{memberCount}.</p>
+              <div className={styles.memberCard}>
+                <div className={styles.cardHeader}>
+                  <span className={styles.cardLogo}>GLINT</span>
+                  <span className={styles.cardTier}>ELITE MEMBER</span>
+                </div>
+                <div className={styles.cardBody}>
+                  <p className={styles.memberStatus}>AURA SECURED: {auraPoints.toLocaleString()} PTS</p>
+                  <p className={styles.welcomeText}>MEMBER #{1000 + memberCount}</p>
+                </div>
+              </div>
+              <p className={styles.welcomeMessage}>Welcome to the vision. Exclusive drops are now unlocked for you.</p>
             </div>
           )}
         </header>

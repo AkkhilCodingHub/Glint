@@ -10,7 +10,16 @@ const mockCustomers = [
   { id: 'CUST-005', name: 'John Smith', email: 'jsmith@example.com', orders: 1, spent: 'Rs. 4,999' },
 ];
 
+import { useState } from 'react';
+
 export default function AdminCustomers() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredCustomers = mockCustomers.filter(c => 
+    c.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    c.email.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <>
       <header className={styles.header}>
@@ -19,8 +28,14 @@ export default function AdminCustomers() {
 
       <section className={styles.tableSection}>
         <div className={styles.tableControls}>
-          <input type="text" placeholder="Search customers..." className={styles.searchBar} />
-          <button className={styles.actionBtn}>Export Segment</button>
+          <input 
+            type="text" 
+            placeholder="Search customers (Name or Email)..." 
+            className={styles.searchBar} 
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <button className={styles.actionBtn} onClick={() => alert('Exporting customer data...')}>Export Segment</button>
         </div>
 
         <table className={styles.table}>
@@ -35,7 +50,7 @@ export default function AdminCustomers() {
             </tr>
           </thead>
           <tbody>
-            {mockCustomers.map((customer) => (
+            {filteredCustomers.map((customer) => (
               <tr key={customer.id}>
                 <td>{customer.id}</td>
                 <td>{customer.name}</td>
@@ -49,6 +64,9 @@ export default function AdminCustomers() {
             ))}
           </tbody>
         </table>
+        {filteredCustomers.length === 0 && (
+          <div className={styles.emptyState}>No customers found matching your search.</div>
+        )}
       </section>
     </>
   );

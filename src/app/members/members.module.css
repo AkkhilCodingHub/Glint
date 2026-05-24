@@ -38,11 +38,49 @@
   color: #fff;
 }
 
-.welcomeText {
+.memberCard {
+  background: linear-gradient(135deg, #050505 0%, #111 100%);
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 20px;
+  text-align: left;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.cardLogo {
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.cardTier {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.welcomeMessage {
   font-size: 14px;
-  opacity: 0.7;
+  opacity: 0.6;
   margin-top: 10px;
-  letter-spacing: 1px;
 }
 
 .content {

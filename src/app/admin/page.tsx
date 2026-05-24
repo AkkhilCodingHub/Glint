@@ -2,6 +2,7 @@
 
 import styles from './admin.module.css';
 import { useState } from 'react';
+import { useMembership } from '@/context/MembershipContext';
 
 const mockOrders = [
   { id: 'ORD-2026-001', customer: 'Alex Johnson', date: 'May 03, 2026', total: 'Rs. 14,900', status: 'PAID' },
@@ -12,6 +13,7 @@ const mockOrders = [
 
 export default function AdminDashboard() {
   const [isGenerating, setIsGenerating] = useState<string | null>(null);
+  const { memberCount, auraPoints } = useMembership();
 
   const handleGenerateInvoice = async (orderId: string) => {
     setIsGenerating(orderId);
@@ -27,7 +29,6 @@ export default function AdminDashboard() {
       
       if (!response.ok) throw new Error('Failed to generate invoice');
       
-      // Get PDF blob and trigger download
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -55,13 +56,13 @@ export default function AdminDashboard() {
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Total Revenue</div>
-          <div className={styles.statValue}>Rs. 12,45,000</div>
+          <div className={styles.statValue}>Rs. 1,45,000</div>
           <div className={styles.statTrend} style={{ color: '#4caf50' }}>+12.5% this month</div>
         </div>
         <div className={styles.statCard}>
-          <div className={styles.statLabel}>Orders Today</div>
-          <div className={styles.statValue}>24</div>
-          <div className={styles.statTrend} style={{ color: '#4caf50' }}>+4 vs yesterday</div>
+          <div className={styles.statLabel}>Club Members</div>
+          <div className={styles.statValue}>{memberCount}</div>
+          <div className={styles.statTrend} style={{ color: '#4caf50' }}>{auraPoints.toLocaleString()} AURA Distributed</div>
         </div>
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Razorpay Status</div>
@@ -70,7 +71,7 @@ export default function AdminDashboard() {
         </div>
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Pending Orders</div>
-          <div className={styles.statValue}>8</div>
+          <div className={styles.statValue}>2</div>
           <div className={styles.statTrend} style={{ color: '#f44336' }}>Requires attention</div>
         </div>
       </div>
