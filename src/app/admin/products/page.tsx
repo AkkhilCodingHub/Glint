@@ -4,12 +4,15 @@ import { useState } from 'react';
 import styles from '../admin.module.css';
 import { products as initialProducts } from '@/data/products';
 import Image from 'next/image';
+import { useCart } from '@/context/CartContext';
 
 export default function AdminProducts() {
   const [productList, setProductList] = useState(initialProducts);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All Categories');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  
+  const { discountEligibleProductIds, toggleProductDiscountEligibility, isMounted } = useCart();
   
   // New Product Form State
   const [newProduct, setNewProduct] = useState({
@@ -30,7 +33,7 @@ export default function AdminProducts() {
     const productToAdd = {
       id: Date.now().toString(),
       name: newProduct.name,
-      category: newProduct.category as any,
+      category: newProduct.category as 'Jewelry' | 'Perfumes' | 'Watches' | 'Apparel',
       price: Number(newProduct.price),
       image: newProduct.image,
       description: 'Newly added product via admin.'
@@ -129,29 +132,44 @@ export default function AdminProducts() {
               <th>Category</th>
               <th>Price</th>
               <th>Stock</th>
+              <th>Wheel Discount</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            {filteredProducts.map((product) => (
-              <tr key={product.id}>
-                <td>
-                  <div className={styles.thumbnailWrapper}>
-                    <Image src={product.image} alt={product.name} width={40} height={50} className={styles.thumbnail} />
-                  </div>
-                </td>
-                <td>{product.name}</td>
-                <td>{product.category}</td>
-                <td>Rs. {product.price.toLocaleString()}</td>
-                <td>{Math.floor(Math.random() * 50) + 10}</td>
-                <td>
-                  <div className={styles.actionGroup}>
-                    <button className={styles.editBtn}>Edit</button>
-                    <button className={styles.deleteBtn} onClick={() => handleDelete(product.id)}>Delete</button>
-                  </div>
-                </td>
-              </tr>
-            ))}
+            {filteredProducts.map((product) => {
+              // Stable stock calculation based on product ID hash
+              const stableStock = ((Number(product.id) || 7) * 9 + 11) % 45 + 10;
+              return (
+                <tr key={product.id}>
+                  <td>
+                    <div className={styles.thumbnailWrapper}>
+                      <Image src={product.image} alt={product.name} width={40} height={50} className={styles.thumbnail} />
+                    </div>
+                  </td>
+                  <td>{product.name}</td>
+                  <td>{product.category}</td>
+                  <td>Rs. {product.price.toLocaleString()}</td>
+                  <td>{stableStock}</td>
+                  <td>
+                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                      <input 
+                        type="checkbox" 
+                        checked={isMounted && discountEligibleProductIds.includes(product.id)}
+                        onChange={() => toggleProductDiscountEligibility(product.id)}
+                        style={{ cursor: 'pointer', width: '16px', height: '16px' }}
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    <div className={styles.actionGroup}>
+                      <button className={styles.editBtn}>Edit</button>
+                      <button className={styles.deleteBtn} onClick={() => handleDelete(product.id)}>Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
         {filteredProducts.length === 0 && (

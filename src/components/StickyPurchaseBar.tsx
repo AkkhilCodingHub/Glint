@@ -3,29 +3,37 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import styles from './StickyPurchaseBar.module.css';
+import { useCart } from '@/context/CartContext';
+import { useUI } from '@/context/UIContext';
+import { Product } from '@/data/products';
 
 interface StickyPurchaseBarProps {
   name: string;
   price: number;
   image: string;
+  product?: Product;
 }
 
-export default function StickyPurchaseBar({ name, price, image }: StickyPurchaseBarProps) {
+export default function StickyPurchaseBar({ name, price, image, product }: StickyPurchaseBarProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const { addToCart } = useCart();
+  const { openDrawer } = useUI();
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show bar after scrolling 600px
-      if (window.scrollY > 600) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 600);
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleAddToCart = () => {
+    if (product) {
+      addToCart(product);
+      openDrawer('cart');
+    }
+  };
 
   if (!isVisible) return null;
 
@@ -42,7 +50,13 @@ export default function StickyPurchaseBar({ name, price, image }: StickyPurchase
               <span className={styles.price}>Rs. {price.toLocaleString()}</span>
             </div>
           </div>
-          <button className={styles.addBtn}>ADD TO CART</button>
+          <button
+            className={styles.addBtn}
+            onClick={handleAddToCart}
+            disabled={!product}
+          >
+            ADD TO CART
+          </button>
         </div>
       </div>
     </div>

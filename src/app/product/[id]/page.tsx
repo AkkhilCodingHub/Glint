@@ -5,6 +5,7 @@ import styles from './product.module.css';
 import ProductCard from '@/components/ProductCard';
 import Link from 'next/link';
 import StickyPurchaseBar from '@/components/StickyPurchaseBar';
+import AddToCartSection from './AddToCartSection';
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -55,18 +56,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p className={styles.taxInfo}>Tax included. Shipping calculated at checkout.</p>
             </div>
 
-            <div className={styles.purchaseBox}>
-              <div className={styles.selector}>
-                <label>QUANTITY</label>
-                <div className={styles.quantityControl}>
-                  <button className={styles.qtyBtn}>-</button>
-                  <span className={styles.qtyVal}>1</span>
-                  <button className={styles.qtyBtn}>+</button>
-                </div>
-              </div>
-              <button className={styles.mainAddBtn}>ADD TO CART</button>
-              <button className={styles.buyNow}>BUY IT NOW</button>
-            </div>
+            <AddToCartSection product={product} />
 
             <div className={styles.accordions}>
               <details className={styles.accordion} open>
@@ -111,7 +101,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <StickyPurchaseBar 
         name={product.name} 
         price={product.price} 
-        image={product.image} 
+        image={product.image}
+        product={product}
       />
     </div>
   );

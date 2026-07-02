@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from 'react';
 import styles from '../admin.module.css';
 import { useMembership } from '@/context/MembershipContext';

@@ -31,13 +31,14 @@ const handler = NextAuth({
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
-        token.role = (user as any).role;
+        const u = user as typeof user & { role?: string };
+        token.role = u.role;
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
-        (session.user as any).role = token.role;
+        (session.user as typeof session.user & { role?: string }).role = token.role as string;
       }
       return session;
     },

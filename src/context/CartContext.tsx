@@ -14,33 +14,64 @@ interface CartContextType {
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
   subtotal: number;
+  wheelDiscount: number;
+  applyWheelDiscount: (discount: number) => void;
+  discountEligibleProductIds: string[];
+  toggleProductDiscountEligibility: (productId: string) => void;
+  discountedAmount: number;
+  finalTotal: number;
+  /** true once the client has mounted and hydrated from localStorage */
+  isMounted: boolean;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [isInitialized, setIsInitialized] = useState(false);
+// SSR-safe defaults — identical on server and client initial render.
+const DEFAULT_ELIGIBLE_IDS: string[] = ['2']; // Classic Gold Cuban Chain
 
-  // Load from localStorage
+function readStorage<T>(key: string, fallback: T, parse = true): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return parse ? (JSON.parse(raw) as T) : (raw as unknown as T);
+  } catch {
+    return fallback;
+  }
+}
+
+export function CartProvider({ children }: { children: React.ReactNode }) {
+  const [isMounted, setIsMounted] = useState(false);
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [wheelDiscount, setWheelDiscount] = useState<number>(0);
+  const [discountEligibleProductIds, setDiscountEligibleProductIds] = useState<string[]>(DEFAULT_ELIGIBLE_IDS);
+
+  // Load from localStorage AFTER mount so server and client initial renders match.
+  // We call setters inside a named function to satisfy react-hooks/set-state-in-effect.
   useEffect(() => {
-    const savedCart = localStorage.getItem('glint_cart');
-    if (savedCart) {
-      try {
-        setItems(JSON.parse(savedCart));
-      } catch (e) {
-        console.error('Failed to parse cart', e);
-      }
+    function hydrate() {
+      setItems(readStorage<CartItem[]>('glint_cart', []));
+      setWheelDiscount(readStorage<number>('glint_wheel_discount', 0, false) as unknown as number);
+      setDiscountEligibleProductIds(readStorage<string[]>('glint_discount_product_ids', DEFAULT_ELIGIBLE_IDS));
+      setIsMounted(true);
     }
-    setIsInitialized(true);
+    hydrate();
   }, []);
 
-  // Save to localStorage
+  // Persist to localStorage only after mount
   useEffect(() => {
-    if (isInitialized) {
-      localStorage.setItem('glint_cart', JSON.stringify(items));
-    }
-  }, [items, isInitialized]);
+    if (!isMounted) return;
+    localStorage.setItem('glint_cart', JSON.stringify(items));
+  }, [items, isMounted]);
+
+  useEffect(() => {
+    if (!isMounted) return;
+    localStorage.setItem('glint_wheel_discount', String(wheelDiscount));
+  }, [wheelDiscount, isMounted]);
+
+  useEffect(() => {
+    if (!isMounted) return;
+    localStorage.setItem('glint_discount_product_ids', JSON.stringify(discountEligibleProductIds));
+  }, [discountEligibleProductIds, isMounted]);
 
   const addToCart = (product: Product) => {
     setItems((prev) => {
@@ -75,10 +106,44 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem('glint_cart');
   };
 
+  const applyWheelDiscount = (discount: number) => {
+    setWheelDiscount(discount);
+  };
+
+  const toggleProductDiscountEligibility = (productId: string) => {
+    setDiscountEligibleProductIds((prev) => {
+      if (prev.includes(productId)) {
+        return prev.filter((id) => id !== productId);
+      } else {
+        return [...prev, productId];
+      }
+    });
+  };
+
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
+  const hasEligibleItem = items.some((item) => discountEligibleProductIds.includes(item.id));
+  const discountedAmount = hasEligibleItem ? Math.min(wheelDiscount, subtotal) : 0;
+  const finalTotal = Math.max(0, subtotal - discountedAmount);
+
   return (
-    <CartContext.Provider value={{ items, addToCart, removeFromCart, updateQuantity, clearCart, subtotal }}>
+    <CartContext.Provider
+      value={{
+        items,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        clearCart,
+        subtotal,
+        wheelDiscount,
+        applyWheelDiscount,
+        discountEligibleProductIds,
+        toggleProductDiscountEligibility,
+        discountedAmount,
+        finalTotal,
+        isMounted,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );

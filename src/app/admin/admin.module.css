@@ -42,7 +42,6 @@
 
 .mainContent {
   flex: 1;
-  padding: 48px;
   overflow-y: auto;
 }
 

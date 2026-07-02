@@ -20,7 +20,7 @@ import { useMembership } from '@/context/MembershipContext';
 import { useWishlist } from '@/context/WishlistContext';
 
 export default function ProductCard({ id, name, price, image, category, isEarlyAccess }: ProductCardProps & { isEarlyAccess?: boolean }) {
-  const { addToCart } = useCart();
+  const { addToCart, discountEligibleProductIds, isMounted } = useCart();
   const { openDrawer } = useUI();
   const { isMember } = useMembership();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
@@ -93,6 +93,11 @@ export default function ProductCard({ id, name, price, image, category, isEarlyA
       </div>
       <div className={styles.info}>
         <h3 className={styles.name}>{name}</h3>
+        {isMounted && discountEligibleProductIds.includes(id) && (
+          <div style={{ color: '#4ade80', fontSize: '10px', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '4px', letterSpacing: '0.5px' }}>
+            ● Spin Discount Eligible
+          </div>
+        )}
         <div className={styles.priceRow}>
           <span className={styles.price}>Rs. {price.toLocaleString()}</span>
           <span className={styles.oldPrice}>Rs. {oldPrice.toLocaleString()}</span>

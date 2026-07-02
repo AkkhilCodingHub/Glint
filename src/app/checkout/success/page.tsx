@@ -10,7 +10,7 @@ import styles from '../checkout.module.css';
 
 function SuccessContent() {
   const searchParams = useSearchParams();
-  const { clearCart, items, subtotal } = useCart();
+  const { clearCart, items, subtotal, finalTotal, discountedAmount } = useCart();
   const { data: session } = useSession();
   const [downloaded, setDownloaded] = useState(false);
 
@@ -20,6 +20,9 @@ function SuccessContent() {
   useEffect(() => {
     if (orderId && items.length > 0 && !downloaded) {
       const triggerDownload = () => {
+        // Snapshot items and total before clearing the cart
+        const snapshotItems = [...items];
+        const snapshotTotal = finalTotal > 0 ? finalTotal : subtotal;
         const storedAddress = localStorage.getItem('glint_order_address');
         const parsedAddress = storedAddress ? JSON.parse(storedAddress) : null;
 
@@ -29,12 +32,12 @@ function SuccessContent() {
           address: parsedAddress ? `${parsedAddress.street}, ${parsedAddress.city}, ${parsedAddress.state} - ${parsedAddress.pincode}` : "Not Provided",
           phone: parsedAddress?.phone || "Not Provided",
           date: new Date().toLocaleDateString(),
-          items: items.map(item => ({
+          items: snapshotItems.map(item => ({
             name: item.name,
             quantity: item.quantity,
             price: item.price
           })),
-          total: `Rs. ${subtotal.toLocaleString()}`
+          total: `Rs. ${snapshotTotal.toLocaleString()}${discountedAmount > 0 ? ` (after Rs. ${discountedAmount.toLocaleString()} wheel discount)` : ''}`
         };
 
         try {
@@ -57,7 +60,7 @@ function SuccessContent() {
               customerName: session?.user?.name || "Valued Customer",
               address: parsedAddress ? `${parsedAddress.street}, ${parsedAddress.city}, ${parsedAddress.state} - ${parsedAddress.pincode}` : "Not Provided",
               phone: parsedAddress?.phone || "Not Provided",
-              total: `Rs. ${subtotal.toLocaleString()}`
+              total: `Rs. ${snapshotTotal.toLocaleString()}`
             })
           });
 
@@ -72,7 +75,7 @@ function SuccessContent() {
       const timer = setTimeout(triggerDownload, 1500);
       return () => clearTimeout(timer);
     }
-  }, [orderId, items, subtotal, session, downloaded, clearCart]);
+  }, [orderId, items, subtotal, finalTotal, discountedAmount, session, downloaded, clearCart]);
 
   return (
     <div className={styles.successPage}>

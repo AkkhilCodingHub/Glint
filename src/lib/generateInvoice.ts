@@ -59,7 +59,8 @@ export const generateInvoicePDF = (order: {
   });
 
   // Total
-  const finalY = (doc as any).lastAutoTable.finalY || 150;
+  const docWithTable = doc as jsPDF & { lastAutoTable: { finalY: number } };
+  const finalY = docWithTable.lastAutoTable?.finalY || 150;
   doc.setFontSize(12);
   doc.text(`Total Amount: ${order.total}`, 140, finalY + 20);
 

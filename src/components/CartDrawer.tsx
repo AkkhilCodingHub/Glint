@@ -9,7 +9,16 @@ import Link from 'next/link';
 
 export default function CartDrawer() {
   const { activeDrawer, closeDrawer } = useUI();
-  const { items, updateQuantity, removeFromCart, subtotal } = useCart();
+  const { 
+    items, 
+    updateQuantity, 
+    removeFromCart, 
+    subtotal, 
+    discountEligibleProductIds, 
+    discountedAmount, 
+    finalTotal,
+    isMounted,
+  } = useCart();
 
   return (
     <Drawer 
@@ -30,6 +39,11 @@ export default function CartDrawer() {
                   <div className={styles.info}>
                     <h3 className={styles.name}>{item.name}</h3>
                     <p className={styles.variant}>One Size / Default</p>
+                    {isMounted && discountEligibleProductIds.includes(item.id) && (
+                      <span style={{ color: '#4ade80', fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', marginTop: '4px' }}>
+                        ✓ Wheel Discount Eligible
+                      </span>
+                    )}
                     <div className={styles.priceRow}>
                       <div className={styles.quantity}>
                         <button className={styles.qtyBtn} onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
@@ -49,6 +63,21 @@ export default function CartDrawer() {
                 <span>Subtotal</span>
                 <span>Rs. {subtotal.toLocaleString()}</span>
               </div>
+              
+              {isMounted && discountedAmount > 0 && (
+                <div className={styles.summaryRow} style={{ color: '#4ade80', fontSize: '14px', fontWeight: 500 }}>
+                  <span>Wheel Discount</span>
+                  <span>- Rs. {discountedAmount.toLocaleString()}</span>
+                </div>
+              )}
+
+              {isMounted && discountedAmount > 0 && (
+                <div className={styles.summaryRow} style={{ borderTop: '1px solid #e5e5e5', paddingTop: '12px', marginTop: '12px' }}>
+                  <span>Total</span>
+                  <span>Rs. {finalTotal.toLocaleString()}</span>
+                </div>
+              )}
+
               <p className={styles.taxInfo}>Tax included and shipping calculated at checkout</p>
               <Link href="/checkout" className={styles.checkoutBtn} onClick={closeDrawer}>
                 CHECKOUT

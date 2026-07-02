@@ -4,12 +4,17 @@ import { useSession, signIn } from "next-auth/react";
 import { useCart } from "@/context/CartContext";
 import styles from "./checkout.module.css";
 import Image from "next/image";
-import { generateInvoicePDF } from "@/lib/generateInvoice";
 import { useState } from "react";
+
+interface RazorpayResponse {
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+}
 
 export default function CheckoutPage() {
   const { data: session, status } = useSession();
-  const { items, subtotal, clearCart } = useCart();
+  const { items, subtotal, discountedAmount, finalTotal, discountEligibleProductIds, isMounted } = useCart();
   const [isProcessing, setIsProcessing] = useState(false);
   const [address, setAddress] = useState({
     street: '',
@@ -47,7 +52,7 @@ export default function CheckoutPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          amount: subtotal,
+          amount: finalTotal,
           receipt: `rcpt_${Math.floor(Math.random() * 1000000)}`
         }),
       });
@@ -63,7 +68,7 @@ export default function CheckoutPage() {
         name: "GLINT",
         description: "Premium Accessories Purchase",
         order_id: order.id,
-        handler: function (response: any) {
+        handler: function (response: RazorpayResponse) {
           // Store address for the invoice system
           localStorage.setItem('glint_order_address', JSON.stringify(address));
           // Success! Redirect to success page
@@ -78,7 +83,8 @@ export default function CheckoutPage() {
         },
       };
 
-      const rzp = new (window as any).Razorpay(options);
+      const RazorpayConstructor = (window as Window & { Razorpay: new (opts: Record<string, unknown>) => { open: () => void } }).Razorpay;
+      const rzp = new RazorpayConstructor(options as Record<string, unknown>);
       rzp.open();
     } catch (error) {
       console.error("Payment Error:", error);
@@ -105,15 +111,31 @@ export default function CheckoutPage() {
                   <div className={styles.itemInfo}>
                     <h3>{item.name}</h3>
                     <p>Qty: {item.quantity}</p>
+                    {isMounted && discountEligibleProductIds.includes(item.id) && (
+                      <p style={{ color: '#4ade80', fontSize: '10px', fontWeight: 'bold', margin: '4px 0 0 0' }}>✓ WHEEL DISCOUNT ELIGIBLE</p>
+                    )}
                     <p className={styles.itemPrice}>Rs. {(item.price * item.quantity).toLocaleString()}</p>
                   </div>
                 </div>
               ))}
             </div>
             
+            {isMounted && discountedAmount > 0 && (
+              <>
+                <div className={styles.totalRow} style={{ fontSize: '14px', color: '#888', fontWeight: 'normal', borderTop: 'none', paddingBottom: '0' }}>
+                  <span>SUBTOTAL</span>
+                  <span>Rs. {subtotal.toLocaleString()}</span>
+                </div>
+                <div className={styles.totalRow} style={{ fontSize: '14px', color: '#4ade80', fontWeight: 'normal', borderTop: 'none', paddingBottom: '8px' }}>
+                  <span>WHEEL DISCOUNT</span>
+                  <span>- Rs. {discountedAmount.toLocaleString()}</span>
+                </div>
+              </>
+            )}
+            
             <div className={styles.totalRow}>
               <span>TOTAL</span>
-              <span>Rs. {subtotal.toLocaleString()}</span>
+              <span>Rs. {finalTotal.toLocaleString()}</span>
             </div>
             
             <button 

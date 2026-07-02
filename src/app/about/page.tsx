@@ -14,7 +14,7 @@ export default function AboutPage() {
         <div className="container">
           <div className={styles.brandDescription}>
             <p>
-              Founded on the principles of quality, elegance, and trust, Glint is more than just a brand — it's a curated lifestyle. We believe that true luxury lies in the details, which is why we meticulously select every piece in our collection.
+              Founded on the principles of quality, elegance, and trust, Glint is more than just a brand — it&apos;s a curated lifestyle. We believe that true luxury lies in the details, which is why we meticulously select every piece in our collection.
             </p>
             <p>
               From the sparkle of our artificial jewelry to the complex notes of our premium perfumes and the timeless precision of our watches, Glint is designed for those who carry themselves with boldness and grace.

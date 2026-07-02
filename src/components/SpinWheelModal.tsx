@@ -2,20 +2,38 @@
 
 import { useState, useEffect } from 'react';
 import styles from './SpinWheelModal.module.css';
+import { useCart } from '@/context/CartContext';
 
 export default function SpinWheelModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
-  const [hasSpun, setHasSpun] = useState(false);
+  const [hasSpun, setHasSpun] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const savedDiscount = localStorage.getItem('glint_wheel_discount');
+      return !!savedDiscount && Number(savedDiscount) > 0;
+    }
+    return false;
+  });
+  const [wonAmount, setWonAmount] = useState<number | null>(() => {
+    if (typeof window !== 'undefined') {
+      const savedDiscount = localStorage.getItem('glint_wheel_discount');
+      return savedDiscount ? Number(savedDiscount) : null;
+    }
+    return null;
+  });
+
+  const { applyWheelDiscount } = useCart();
 
   useEffect(() => {
-    // Show modal slightly after page load to mimic marketing popup behavior
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
+    // Show modal slightly after page load if the user has not spun yet
+    if (!hasSpun) {
+      const timer = setTimeout(() => {
+        setIsOpen(true);
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [hasSpun]);
 
   if (!isOpen) return null;
 
@@ -34,6 +52,14 @@ export default function SpinWheelModal() {
     setTimeout(() => {
       setIsSpinning(false);
       setHasSpun(true);
+
+      const finalAngle = (360 - (newRotation % 360)) % 360;
+      let wonDiscount = 100;
+      if ((finalAngle >= 90 && finalAngle < 180) || (finalAngle >= 270 && finalAngle < 360)) {
+        wonDiscount = 200;
+      }
+      setWonAmount(wonDiscount);
+      applyWheelDiscount(wonDiscount);
     }, 4000);
   };
 
@@ -64,6 +90,13 @@ export default function SpinWheelModal() {
           </div>
           <div className={styles.centerDot}></div>
         </div>
+
+        {hasSpun && wonAmount && (
+          <div className={styles.congratsMessage}>
+            🎉 Congratulations! You won <strong>₹{wonAmount} OFF</strong>!
+            <p className={styles.subtext}>Applied to eligible items in your cart.</p>
+          </div>
+        )}
 
         <button 
           className={styles.spinBtn} 
