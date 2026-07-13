@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import styles from './Drawer.module.css';
-import { useUI } from '@/context/UIContext';
+
 
 interface DrawerProps {
   children: React.ReactNode;

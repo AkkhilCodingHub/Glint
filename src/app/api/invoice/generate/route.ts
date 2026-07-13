@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       total: 'Rs. 6,998'
     };
 
-    const pdfBuffer = generateInvoicePDF(mockOrderData);
+    const pdfBuffer = await generateInvoicePDF(mockOrderData);
 
     return new NextResponse(pdfBuffer, {
       status: 200,

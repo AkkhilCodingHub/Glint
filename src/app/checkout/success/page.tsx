@@ -19,7 +19,7 @@ function SuccessContent() {
 
   useEffect(() => {
     if (orderId && items.length > 0 && !downloaded) {
-      const triggerDownload = () => {
+      const triggerDownload = async () => {
         // Snapshot items and total before clearing the cart
         const snapshotItems = [...items];
         const snapshotTotal = finalTotal > 0 ? finalTotal : subtotal;
@@ -41,7 +41,7 @@ function SuccessContent() {
         };
 
         try {
-          const pdfBuffer = generateInvoicePDF(orderData);
+          const pdfBuffer = await generateInvoicePDF(orderData);
           const blob = new Blob([pdfBuffer], { type: 'application/pdf' });
           const url = window.URL.createObjectURL(blob);
           const a = document.createElement('a');

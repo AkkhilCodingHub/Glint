@@ -83,7 +83,8 @@ export default function CheckoutPage() {
         },
       };
 
-      const RazorpayConstructor = (window as Window & { Razorpay: new (opts: Record<string, unknown>) => { open: () => void } }).Razorpay;
+      type RazorpayWindow = { Razorpay: new (opts: Record<string, unknown>) => { open: () => void } };
+      const RazorpayConstructor = (window as unknown as RazorpayWindow).Razorpay;
       const rzp = new RazorpayConstructor(options as Record<string, unknown>);
       rzp.open();
     } catch (error) {

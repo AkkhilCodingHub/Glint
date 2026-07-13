@@ -1,4 +1,4 @@
-import styles from './AnnouncementBar.module.css';
+
 
 export default function AnnouncementBar() {
   const items = [

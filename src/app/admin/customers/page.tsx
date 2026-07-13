@@ -12,6 +12,23 @@ const mockCustomers = [
 
 import { useState } from 'react';
 
+function exportToCSV(data: typeof mockCustomers, filename: string) {
+  const headers = ['Customer ID', 'Name', 'Email', 'Total Orders', 'Total Spent'];
+  const rows = data.map(c => [
+    c.id, c.name, c.email, c.orders, c.spent
+  ]);
+  const csv = [headers, ...rows]
+    .map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+    .join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export default function AdminCustomers() {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -35,7 +52,7 @@ export default function AdminCustomers() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-          <button className={styles.actionBtn} onClick={() => alert('Exporting customer data...')}>Export Segment</button>
+          <button className={styles.actionBtn} onClick={() => exportToCSV(filteredCustomers, 'glint-customers.csv')}>Export Segment</button>
         </div>
 
         <table className={styles.table}>

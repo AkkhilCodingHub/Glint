@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import styles from './members.module.css';
-import Link from 'next/link';
 import { useMembership } from '@/context/MembershipContext';
 
 export default function MembersPage() {

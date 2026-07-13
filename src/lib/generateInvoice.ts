@@ -1,7 +1,8 @@
-import { jsPDF } from 'jspdf';
-import autoTable from 'jspdf-autotable';
+// jsPDF and jspdf-autotable are ~500 KB combined.
+// Using async dynamic import so they are only downloaded AFTER a successful payment,
+// never touching the initial page bundle.
 
-export const generateInvoicePDF = (order: {
+interface OrderData {
   id: string;
   customer: string;
   address?: string;
@@ -9,21 +10,29 @@ export const generateInvoicePDF = (order: {
   date: string;
   items: Array<{ name: string; quantity: number; price: number }>;
   total: string;
-}) => {
+}
+
+export const generateInvoicePDF = async (order: OrderData): Promise<ArrayBuffer> => {
+  // Dynamic imports — webpack splits these into a separate chunk
+  const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+    import('jspdf'),
+    import('jspdf-autotable'),
+  ]);
+
   const doc = new jsPDF();
 
   // Header
   doc.setFontSize(22);
   doc.text('GLINT', 20, 20);
-  
+
   doc.setFontSize(10);
   doc.setTextColor(100);
   doc.text('LUXURY MADE AFFORDABLE', 20, 26);
-  
+
   doc.setTextColor(0);
   doc.setFontSize(18);
   doc.text('INVOICE', 140, 20);
-  
+
   doc.setFontSize(10);
   doc.text(`Invoice #: ${order.id}`, 140, 30);
   doc.text(`Date: ${order.date}`, 140, 35);
@@ -46,7 +55,7 @@ export const generateInvoicePDF = (order: {
     item.name,
     item.quantity.toString(),
     `Rs. ${item.price.toLocaleString()}`,
-    `Rs. ${(item.quantity * item.price).toLocaleString()}`
+    `Rs. ${(item.quantity * item.price).toLocaleString()}`,
   ]);
 
   autoTable(doc, {
@@ -59,7 +68,8 @@ export const generateInvoicePDF = (order: {
   });
 
   // Total
-  const docWithTable = doc as jsPDF & { lastAutoTable: { finalY: number } };
+  type DocWithTable = typeof doc & { lastAutoTable: { finalY: number } };
+  const docWithTable = doc as DocWithTable;
   const finalY = docWithTable.lastAutoTable?.finalY || 150;
   doc.setFontSize(12);
   doc.text(`Total Amount: ${order.total}`, 140, finalY + 20);

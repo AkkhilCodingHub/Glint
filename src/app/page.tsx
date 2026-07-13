@@ -7,7 +7,13 @@ import styles from './page.module.css';
 import { products } from '@/data/products';
 import MarqueeSection from '@/components/MarqueeSection';
 import ProductCard from '@/components/ProductCard';
-import SpinWheelModal from '@/components/SpinWheelModal';
+import dynamic from 'next/dynamic';
+
+// Spin wheel only appears after the user has been on the page for a moment.
+// Lazy-loading it cuts ~15 KB from the initial JS bundle.
+const SpinWheelModal = dynamic(() => import('@/components/SpinWheelModal'), {
+  ssr: false,
+});
 
 export default function Home() {
   const categoryListRef = useRef<HTMLDivElement>(null);
@@ -124,7 +130,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Secondary Featured Collections */}
+      {/* 6. Top Picks */}
+      <section className={styles.primaryCollections}>
+        <div className="container">
+          <h2 style={{ fontFamily: 'var(--font-condensed, sans-serif)', fontSize: '28px', letterSpacing: '3px', marginBottom: '30px', textAlign: 'center' }}>TOP PICKS</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '24px' }}>
+            {topDrips.map((product) => (
+              <ProductCard
+                key={product.id}
+                id={product.id}
+                name={product.name}
+                price={product.price}
+                image={product.image}
+                category={product.category}
+                isEarlyAccess={product.isEarlyAccess}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Secondary Featured Collections */}
       <section className={styles.secondaryCollections}>
         <div className="container">
           <div className={styles.collectionGrid2}>

@@ -1,0 +1,98 @@
+/* ─────────────────────────────────────────────────
+   GLINT Loading Screen
+   • Default (.curtain)      → initial load  ~3.5 s
+   • Navigation (.curtain.nav) → page change ~1.6 s
+   ───────────────────────────────────────────────── */
+
+/* CSS custom-property timing tokens */
+.curtain {
+  /* Full durations (initial load) */
+  --hold:              3.5s;
+  --progress-duration: 3.3s;
+  --progress-delay:    0.2s;
+  --letter-duration:   0.65s;
+  --lift-duration:     0.6s;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+
+  /* Curtain lifts off-screen after --hold */
+  animation: curtainLift var(--lift-duration) cubic-bezier(0.76, 0, 0.24, 1)
+    var(--hold) forwards;
+}
+
+/* Navigation variant — faster timing */
+.curtain.nav {
+  --hold:              1.6s;
+  --progress-duration: 1.4s;
+  --progress-delay:    0.1s;
+  --letter-duration:   0.45s;
+}
+
+@keyframes curtainLift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-100%); }
+}
+
+/* ─── Letters ─────────────────────────────────────── */
+.wordRow {
+  display: flex;
+  gap: 0.06em;
+  /* clip so letters "rise from the floor" without layout shift */
+  overflow: hidden;
+  padding-bottom: 0.04em; /* prevents descender clipping */
+}
+
+.letter {
+  display: block;
+  font-family: var(--font-condensed, "Bayon", sans-serif);
+  font-size: clamp(80px, 16vw, 180px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #fff;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(70px);
+  animation: letterRise var(--letter-duration, 0.65s)
+    cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes letterRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Progress bar ────────────────────────────────── */
+.progressWrap {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(360px, 65vw);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  animation: progressFill var(--progress-duration, 3.3s)
+    cubic-bezier(0.4, 0, 0.2, 1) var(--progress-delay, 0.2s) forwards;
+}
+
+@keyframes progressFill {
+  0%   { width: 0%; }
+  55%  { width: 65%; }
+  80%  { width: 85%; }
+  100% { width: 100%; }
+}

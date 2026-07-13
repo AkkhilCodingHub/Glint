@@ -16,8 +16,20 @@ export default function AdminOrders() {
   const [statusFilter, setStatusFilter] = useState('All Status');
 
   const handleExport = () => {
-    alert('Exporting order data to CSV...');
-    // Real implementation would use something like json2csv
+    const headers = ['Order ID', 'Customer', 'Address', 'Date', 'Payment Method', 'Total', 'Status'];
+    const rows = filteredOrders.map(o => [
+      o.id, o.customer, o.address, o.date, o.method, o.total, o.status
+    ]);
+    const csv = [headers, ...rows]
+      .map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `glint-orders-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const filteredOrders = mockAllOrders.filter(order => {
