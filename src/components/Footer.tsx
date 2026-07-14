@@ -22,7 +22,7 @@ export default function Footer() {
             <div className={styles.links}>
               <Link href="/contact">Contact Us</Link>
               <Link href="/shipping">Shipping Information</Link>
-              <Link href="/track">Track My Order</Link>
+              <Link href="/track-order">Track My Order</Link>
               <Link href="/returns">Start Your Exchange</Link>
               <Link href="/policy">Exchange Policy</Link>
             </div>

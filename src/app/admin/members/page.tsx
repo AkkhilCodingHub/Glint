@@ -13,6 +13,26 @@ export default function AdminMembers() {
     m.phone.includes(searchQuery)
   );
 
+  const exportMembersCSV = () => {
+    const headers = ['Email', 'Phone Number', 'Join Date', 'Status'];
+    const rows = filteredMembers.map(m => [
+      m.email,
+      m.phone,
+      new Date(m.joinedAt).toLocaleString(),
+      'ACTIVE'
+    ]);
+    const csv = [headers, ...rows]
+      .map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `glint-members-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <>
       <header className={styles.header}>
@@ -28,7 +48,7 @@ export default function AdminMembers() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-          <button className={styles.actionBtn} onClick={() => alert('Exporting member list...')}>Export List</button>
+          <button className={styles.actionBtn} onClick={exportMembersCSV}>Export List</button>
         </div>
 
         {filteredMembers.length > 0 ? (

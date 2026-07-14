@@ -50,7 +50,7 @@ export default function NavDrawer() {
     { name: 'Members Club', href: '/members' },
     { name: 'Wishlist', href: '/account/wishlist' },
     { name: 'Contact', href: '/contact' },
-    { name: 'Track Order', href: '/account' }, // Pointing to account for tracking
+    { name: 'Track Order', href: '/track-order' },
     { name: 'FAQ', href: '/faq' },
   ];
 
