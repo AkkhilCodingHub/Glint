@@ -2,7 +2,7 @@
 
 import styles from './admin.module.css';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, redirect } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
 
 export default function AdminLayout({
@@ -11,7 +11,30 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+
+  if (status === 'loading') {
+    return (
+      <div style={{ 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center', 
+        height: '100vh', 
+        backgroundColor: '#000', 
+        color: '#fff',
+        fontFamily: 'monospace',
+        fontSize: '14px',
+        letterSpacing: '2px'
+      }}>
+        VERIFYING GLINT CREDENTIALS...
+      </div>
+    );
+  }
+
+  if (status === 'unauthenticated' || (session?.user as { role?: string })?.role !== 'admin') {
+    redirect('/');
+  }
+
   const userName = session?.user?.name || 'Admin';
   const userInitial = userName.charAt(0).toUpperCase();
 
@@ -49,6 +72,12 @@ export default function AdminLayout({
             className={`${styles.navItem} ${pathname === '/admin/members' ? styles.navItemActive : ''}`}
           >
             Members Club
+          </Link>
+          <Link 
+            href="/admin/settings" 
+            className={`${styles.navItem} ${pathname === '/admin/settings' ? styles.navItemActive : ''}`}
+          >
+            Settings
           </Link>
           <Link href="/" className={styles.navItem}>
             View Website

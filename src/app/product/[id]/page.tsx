@@ -1,4 +1,7 @@
-import { products } from '@/data/products';
+"use client";
+
+import { use } from 'react';
+import { useProducts } from '@/context/ProductContext';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import styles from './product.module.css';
@@ -11,12 +14,17 @@ interface ProductPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
-  const { id } = await params;
+export default function ProductPage({ params }: ProductPageProps) {
+  const { id } = use(params);
+  const { products, isMounted } = useProducts();
   const product = products.find(p => p.id === id);
 
-  if (!product) {
+  if (isMounted && !product) {
     notFound();
+  }
+
+  if (!product) {
+    return <div className="container" style={{ padding: '80px 24px', textAlign: 'center', color: '#888' }}>Loading product details...</div>;
   }
 
   const relatedProducts = products

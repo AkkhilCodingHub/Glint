@@ -16,6 +16,7 @@ import { MembershipProvider } from "@/context/MembershipContext";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthProvider";
 import { WishlistProvider } from "@/context/WishlistContext";
+import { ProductProvider } from "@/context/ProductContext";
 import Navbar from "@/components/Navbar";
 import Drawers from "@/components/Drawers";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -34,18 +35,20 @@ export default function ClientProviders({ children }: { children: ReactNode }) {
   return (
     <UIProvider>
       <AuthProvider>
-        <CartProvider>
-          <WishlistProvider>
-            <MembershipProvider>
-              <LoadingScreen />
-              <Navbar />
-              <Drawers />
-              <MusicPlayer />
-              <main>{children}</main>
-              <Footer />
-            </MembershipProvider>
-          </WishlistProvider>
-        </CartProvider>
+        <ProductProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <MembershipProvider>
+                <LoadingScreen />
+                <Navbar />
+                <Drawers />
+                <MusicPlayer />
+                <main>{children}</main>
+                <Footer />
+              </MembershipProvider>
+            </WishlistProvider>
+          </CartProvider>
+        </ProductProvider>
       </AuthProvider>
     </UIProvider>
   );

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRef } from 'react';
 import styles from './page.module.css';
-import { products } from '@/data/products';
+import { useProducts } from '@/context/ProductContext';
 import MarqueeSection from '@/components/MarqueeSection';
 import ProductCard from '@/components/ProductCard';
 import dynamic from 'next/dynamic';
@@ -16,6 +16,7 @@ const SpinWheelModal = dynamic(() => import('@/components/SpinWheelModal'), {
 });
 
 export default function Home() {
+  const { products } = useProducts();
   const categoryListRef = useRef<HTMLDivElement>(null);
 
   const scrollRight = () => {

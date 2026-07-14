@@ -22,10 +22,40 @@ const bayon = Bayon({
   preload: true,
 });
 
+import type { Viewport } from "next";
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
-  title: "GLINT | Premium Accessories & Apparel",
+  title: {
+    default: "GLINT | Premium Accessories & Apparel",
+    template: "%s | GLINT"
+  },
   description:
     "Discover exclusive jewelry, watches, perfumes, and apparel at GLINT. Elevate your aura with our curated luxury collections. Join the Members Club for exclusive drops.",
+  metadataBase: new URL(process.env.NEXTAUTH_URL || "http://localhost:3000"),
+  openGraph: {
+    title: "GLINT | Premium Accessories & Apparel",
+    description: "Discover exclusive jewelry, watches, perfumes, and apparel at GLINT. Elevate your aura.",
+    url: "/",
+    siteName: "GLINT",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GLINT | Premium Accessories & Apparel",
+    description: "Discover exclusive jewelry, watches, perfumes, and apparel at GLINT.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

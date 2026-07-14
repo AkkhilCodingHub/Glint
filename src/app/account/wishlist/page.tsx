@@ -1,13 +1,14 @@
 "use client";
 
 import { useWishlist } from '@/context/WishlistContext';
-import { products } from '@/data/products';
+import { useProducts } from '@/context/ProductContext';
 import ProductCard from '@/components/ProductCard';
 import styles from '../account.module.css';
 import Link from 'next/link';
 
 export default function WishlistPage() {
   const { wishlist } = useWishlist();
+  const { products } = useProducts();
 
   const wishlistedProducts = products.filter(p => wishlist.includes(p.id));
 

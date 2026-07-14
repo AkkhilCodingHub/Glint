@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
   // Silence the multiple-lockfiles warning
   outputFileTracingRoot: process.cwd(),
 
+  // React Strict Mode for catching lifecycle/rendering bugs
+  reactStrictMode: true,
+
+  // Strip console.logs in production (except errors and warnings)
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
+  },
+
   // Experimental
   experimental: {
     // Pre-bundle heavy deps to reduce per-request module parsing time

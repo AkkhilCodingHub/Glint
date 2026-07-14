@@ -86,3 +86,33 @@
   visibility: hidden;
   pointer-events: none;
 }
+
+.skipBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #000;
+  border: 1px solid rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.playerContainer:hover .skipBtn {
+  pointer-events: auto;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.skipBtn:hover {
+  background-color: #000;
+  color: #fff;
+}
+

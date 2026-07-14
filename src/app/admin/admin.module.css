@@ -382,15 +382,21 @@
 
 .badge {
   position: absolute;
-  top: -5px;
-  right: -5px;
+  top: -6px;
+  right: -8px;
   background-color: #ff4444;
   color: #fff;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  padding: 2px 5px;
-  border-radius: 10px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
   border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
 }
 
 .adminProfile {
@@ -505,4 +511,153 @@
   text-align: center;
   color: #555;
   font-style: italic;
+}
+
+/* Tabs styling */
+.tabHeader {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #111;
+  padding-bottom: 12px;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  color: #888;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.tabBtnActive {
+  background-color: #111;
+  color: #fff;
+}
+
+/* Board Styling */
+.boardContainer {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 0 24px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #222 transparent;
+}
+
+.boardContainer::-webkit-scrollbar {
+  height: 8px;
+}
+
+.boardContainer::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+
+.boardColumn {
+  flex: 0 0 280px;
+  background-color: #050505;
+  border: 1px solid #111;
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 480px;
+  transition: border-color 0.2s ease;
+}
+
+.boardColumnActive {
+  border-color: #444;
+  background-color: #0c0c0c;
+}
+
+.columnHeader {
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 1px solid #111;
+  padding-bottom: 8px;
+  text-transform: uppercase;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: 1px;
+}
+
+.columnCount {
+  font-size: 11px;
+  background-color: #111;
+  padding: 2px 8px;
+  border-radius: 12px;
+  color: #888;
+}
+
+.productListContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  flex: 1;
+  max-height: 520px;
+  padding: 2px;
+}
+
+.dragCard {
+  background-color: #111;
+  border: 1px solid #222;
+  padding: 10px;
+  border-radius: 4px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: grab;
+  transition: transform 0.2s, border-color 0.2s;
+  user-select: none;
+}
+
+.dragCard:active {
+  cursor: grabbing;
+}
+
+.dragCard:hover {
+  border-color: #444;
+  transform: translateY(-2px);
+}
+
+.dragCardImage {
+  width: 32px;
+  height: 40px;
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.dragCardDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.dragCardName {
+  font-size: 12px;
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dragCardPrice {
+  font-size: 10px;
+  color: #888;
 }

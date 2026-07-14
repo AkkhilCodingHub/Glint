@@ -1,6 +1,7 @@
 import styles from './collection.module.css';
 import ProductCard from '@/components/ProductCard';
-import { products } from '@/data/products';
+import clientPromise from '@/lib/mongodb';
+import { Product } from '@/data/products';
 import { notFound } from 'next/navigation';
 
 interface CollectionPageProps {
@@ -30,9 +31,24 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
 
   const config = collectionMap[slug];
   const title = config ? config.title : slug.replace(/-/g, ' ').toUpperCase();
+
+  // Fetch products from MongoDB directly on the server side
+  let dbProducts: Product[] = [];
+  try {
+    const client = await clientPromise;
+    const db = client.db();
+    const items = await db.collection('products').find({}).toArray();
+    dbProducts = items.map(item => {
+      const { _id, ...rest } = item;
+      return { id: String(_id), ...rest } as Product;
+    });
+  } catch (err) {
+    console.error('Server Side Database Fetch Error:', err);
+  }
+
   const filteredProducts = config?.category 
-    ? products.filter(p => p.category === config.category)
-    : products;
+    ? dbProducts.filter(p => p.category === config.category)
+    : dbProducts;
 
   return (
     <div className={styles.collectionPage}>

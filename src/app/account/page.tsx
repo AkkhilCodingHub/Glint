@@ -65,6 +65,15 @@ export default function AccountPage() {
               >
                 Track Product
               </button>
+              {(session.user as { role?: string })?.role === 'admin' && (
+                <button 
+                  className={styles.navItem}
+                  onClick={() => router.push('/admin')}
+                  style={{ color: '#d0021b', fontWeight: '700' }}
+                >
+                  ⚙️ Admin Panel
+                </button>
+              )}
             </nav>
           </aside>
 
@@ -95,7 +104,18 @@ export default function AccountPage() {
                         <a href="/members" className={styles.joinBtn}>JOIN THE CLUB</a>
                       </div>
                     )}
-                    <button className={styles.editBtn}>Edit Profile</button>
+                    <div style={{ display: 'flex', gap: '10px', marginTop: '15px' }}>
+                      <button className={styles.editBtn} style={{ marginTop: 0 }}>Edit Profile</button>
+                      {(session.user as { role?: string })?.role === 'admin' && (
+                        <button 
+                          className={styles.editBtn} 
+                          style={{ marginTop: 0, backgroundColor: '#000', color: '#fff' }}
+                          onClick={() => router.push('/admin')}
+                        >
+                          Access Admin Panel
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </section>

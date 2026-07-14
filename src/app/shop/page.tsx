@@ -1,23 +1,28 @@
+"use client";
+
+import { use } from 'react';
+import { useProducts } from '@/context/ProductContext';
 import styles from './shop.module.css';
 import ProductCard from '@/components/ProductCard';
-import { products } from '@/data/products';
 import Link from 'next/link';
 
 interface ShopPageProps {
   searchParams: Promise<{ category?: string }>;
 }
 
-export default async function ShopPage({ searchParams }: ShopPageProps) {
-  const { category } = await searchParams;
-  
+export default function ShopPage({ searchParams }: ShopPageProps) {
+  const { category } = use(searchParams);
+  const { products } = useProducts();
+
   const filteredProducts = category && category !== 'All'
     ? products.filter(p => p.category === category)
     : products;
 
+  // Dynamically generate category pills from all available categories in the products list
+  const uniqueCategories = Array.from(new Set(products.map(p => p.category)));
   const categories = [
     { name: 'ALL PRODUCTS', slug: 'All' },
-    { name: 'NEW ARRIVALS', slug: 'Jewelry' }, // Map to existing categories for demo
-    { name: 'BEST SELLERS', slug: 'Watches' }
+    ...uniqueCategories.map(cat => ({ name: cat.toUpperCase(), slug: cat }))
   ];
 
   return (
