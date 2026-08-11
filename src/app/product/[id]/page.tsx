@@ -39,7 +39,7 @@ export default function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <div className={styles.layout}>
-          {/* Left: Image Gallery */}
+          {}
           <div className={styles.imageSection}>
             <div className={styles.mainImage}>
               <Image 
@@ -53,7 +53,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             </div>
           </div>
 
-          {/* Right: Details */}
+          {}
           <div className={styles.details}>
             <div className={styles.header}>
               <h1 className={styles.name}>{product.name}</h1>
@@ -93,7 +93,7 @@ export default function ProductPage({ params }: ProductPageProps) {
           </div>
         </div>
 
-        {/* Related Products */}
+        {}
         {relatedProducts.length > 0 && (
           <section className={styles.related}>
             <h2 className={styles.relatedTitle}>COMPLETE THE LOOK</h2>

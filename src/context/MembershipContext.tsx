@@ -23,8 +23,6 @@ export function MembershipProvider({ children }: { children: React.ReactNode }) 
   const [currentUser, setCurrentUser] = useState<MemberInfo | null>(null);
   const [auraPoints, setAuraPoints] = useState(0);
 
-  // SSR-safe: load from localStorage after mount.
-  // Setters called inside a named function to satisfy react-hooks/set-state-in-effect.
   useEffect(() => {
     function hydrate() {
       try {
@@ -36,7 +34,7 @@ export function MembershipProvider({ children }: { children: React.ReactNode }) 
 
         const savedPoints = localStorage.getItem('glint_aura_points');
         if (savedPoints) setAuraPoints(Number(savedPoints));
-      } catch { /* ignore corrupt data */ }
+      } catch {  }
     }
     hydrate();
   }, []);

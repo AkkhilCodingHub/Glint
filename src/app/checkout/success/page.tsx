@@ -20,7 +20,6 @@ function SuccessContent() {
   useEffect(() => {
     if (orderId && items.length > 0 && !downloaded) {
       const triggerDownload = async () => {
-        // Snapshot items and total before clearing the cart
         const snapshotItems = [...items];
         const snapshotTotal = finalTotal > 0 ? finalTotal : subtotal;
         const storedAddress = localStorage.getItem('glint_order_address');
@@ -51,13 +50,13 @@ function SuccessContent() {
           a.click();
           window.URL.revokeObjectURL(url);
           
-          // 3. Trigger Admin & WhatsApp Notifications
           fetch('/api/notify/order', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               orderId,
               customerName: session?.user?.name || "Valued Customer",
+              customerEmail: session?.user?.email || "N/A",
               address: parsedAddress ? `${parsedAddress.street}, ${parsedAddress.city}, ${parsedAddress.state} - ${parsedAddress.pincode}` : "Not Provided",
               phone: parsedAddress?.phone || "Not Provided",
               total: `Rs. ${snapshotTotal.toLocaleString()}`
@@ -71,7 +70,6 @@ function SuccessContent() {
         }
       };
 
-      // Small timeout to ensure everything is ready
       const timer = setTimeout(triggerDownload, 1500);
       return () => clearTimeout(timer);
     }

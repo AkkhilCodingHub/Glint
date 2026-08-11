@@ -27,7 +27,6 @@ export default function AdminProducts() {
   
   const { discountEligibleProductIds, toggleProductDiscountEligibility, isMounted } = useCart();
   
-  // New Product Form State
   const [newProduct, setNewProduct] = useState({
     name: '',
     category: 'Jewelry',
@@ -72,7 +71,6 @@ export default function AdminProducts() {
     return matchesSearch && matchesCategory;
   });
 
-  // Drag and Drop handlers
   const handleDragStart = (e: React.DragEvent, id: string) => {
     e.dataTransfer.setData('text/plain', id);
   };
@@ -97,7 +95,7 @@ export default function AdminProducts() {
         <button className={styles.actionBtn} onClick={() => setIsModalOpen(true)}>Add New Product</button>
       </header>
 
-      {/* Tabs */}
+      {}
       <div className={styles.tabHeader}>
         <button 
           className={`${styles.tabBtn} ${activeTab === 'list' ? styles.tabBtnActive : ''}`}
@@ -217,7 +215,6 @@ export default function AdminProducts() {
             </thead>
             <tbody>
               {filteredProducts.map((product) => {
-                // Stable stock calculation based on product ID hash
                 const stableStock = ((Number(product.id) || 7) * 9 + 11) % 45 + 10;
                 return (
                   <tr key={product.id}>

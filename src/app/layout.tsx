@@ -5,8 +5,6 @@ import ClientProviders from "@/components/ClientProviders";
 import Script from "next/script";
 import { ReactNode } from "react";
 
-// next/font inlines fonts into <head> and adds preconnect automatically.
-// display: "swap" → text renders immediately with a fallback font.
 const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-main",
@@ -63,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en" className={`${archivo.variable} ${bayon.variable}`}>
       <body suppressHydrationWarning>
         <ClientProviders>{children}</ClientProviders>
-        {/* Razorpay: loaded after the page is interactive, never blocks render */}
+        {}
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
           strategy="lazyOnload"

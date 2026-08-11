@@ -20,13 +20,11 @@ interface CartContextType {
   toggleProductDiscountEligibility: (productId: string) => void;
   discountedAmount: number;
   finalTotal: number;
-  /** true once the client has mounted and hydrated from localStorage */
   isMounted: boolean;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-// SSR-safe defaults — identical on server and client initial render.
 const DEFAULT_ELIGIBLE_IDS: string[] = ['2']; // Classic Gold Cuban Chain
 
 function readStorage<T>(key: string, fallback: T, parse = true): T {
@@ -45,8 +43,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [wheelDiscount, setWheelDiscount] = useState<number>(0);
   const [discountEligibleProductIds, setDiscountEligibleProductIds] = useState<string[]>(DEFAULT_ELIGIBLE_IDS);
 
-  // Load from localStorage AFTER mount so server and client initial renders match.
-  // We call setters inside a named function to satisfy react-hooks/set-state-in-effect.
   useEffect(() => {
     function hydrate() {
       setItems(readStorage<CartItem[]>('glint_cart', []));
@@ -57,7 +53,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     hydrate();
   }, []);
 
-  // Persist to localStorage only after mount
   useEffect(() => {
     if (!isMounted) return;
     localStorage.setItem('glint_cart', JSON.stringify(items));
@@ -111,13 +106,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleProductDiscountEligibility = (productId: string) => {
-    setDiscountEligibleProductIds((prev) => {
-      if (prev.includes(productId)) {
-        return prev.filter((id) => id !== productId);
-      } else {
-        return [...prev, productId];
-      }
-    });
+    setDiscountEligibleProductIds((prev) =>
+      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
+    );
   };
 
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);

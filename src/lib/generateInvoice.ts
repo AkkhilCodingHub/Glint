@@ -1,6 +1,3 @@
-// jsPDF and jspdf-autotable are ~500 KB combined.
-// Using async dynamic import so they are only downloaded AFTER a successful payment,
-// never touching the initial page bundle.
 
 interface OrderData {
   id: string;
@@ -13,7 +10,6 @@ interface OrderData {
 }
 
 export const generateInvoicePDF = async (order: OrderData): Promise<ArrayBuffer> => {
-  // Dynamic imports — webpack splits these into a separate chunk
   const [{ jsPDF }, { default: autoTable }] = await Promise.all([
     import('jspdf'),
     import('jspdf-autotable'),
@@ -21,7 +17,6 @@ export const generateInvoicePDF = async (order: OrderData): Promise<ArrayBuffer>
 
   const doc = new jsPDF();
 
-  // Header
   doc.setFontSize(22);
   doc.text('GLINT', 20, 20);
 
@@ -37,7 +32,6 @@ export const generateInvoicePDF = async (order: OrderData): Promise<ArrayBuffer>
   doc.text(`Invoice #: ${order.id}`, 140, 30);
   doc.text(`Date: ${order.date}`, 140, 35);
 
-  // Billing Info
   doc.setFontSize(12);
   doc.text('SHIP TO:', 20, 50);
   doc.setFontSize(10);
@@ -50,7 +44,6 @@ export const generateInvoicePDF = async (order: OrderData): Promise<ArrayBuffer>
     doc.text(`Phone: ${order.phone}`, 20, 75);
   }
 
-  // Items Table
   const tableRows = order.items.map(item => [
     item.name,
     item.quantity.toString(),
@@ -67,14 +60,12 @@ export const generateInvoicePDF = async (order: OrderData): Promise<ArrayBuffer>
     margin: { left: 20, right: 20 },
   });
 
-  // Total
   type DocWithTable = typeof doc & { lastAutoTable: { finalY: number } };
   const docWithTable = doc as DocWithTable;
   const finalY = docWithTable.lastAutoTable?.finalY || 150;
   doc.setFontSize(12);
   doc.text(`Total Amount: ${order.total}`, 140, finalY + 20);
 
-  // Footer
   doc.setFontSize(10);
   doc.setTextColor(150);
   doc.text('Thank you for shopping with GLINT.', 20, finalY + 40);

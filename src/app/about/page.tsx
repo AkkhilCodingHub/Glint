@@ -1,9 +1,25 @@
+import clientPromise from '@/lib/mongodb';
 import styles from './about.module.css';
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  let bgAbout: string | null = null;
+  try {
+    const client = await clientPromise;
+    const db = client.db();
+    const record = await db.collection('assets').findOne({ name: 'theme_assets' });
+    if (record && record.data && record.data.bg_about) {
+      bgAbout = record.data.bg_about;
+    }
+  } catch (err) {
+    console.error("Failed to load bg_about from db:", err);
+  }
+
   return (
     <div className={styles.aboutPage}>
-      <header className={styles.hero}>
+      <header 
+        className={styles.hero}
+        style={bgAbout ? { backgroundImage: `url(${bgAbout})` } : undefined}
+      >
         <div className={styles.heroOverlay}></div>
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>The Glint Story</h1>

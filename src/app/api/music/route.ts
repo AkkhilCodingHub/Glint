@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import clientPromise from '@/lib/mongodb';
 import { ObjectId } from 'mongodb';
-import fs from 'fs';
-import path from 'path';
 
 async function getCollection() {
   const client = await clientPromise;
@@ -13,26 +11,13 @@ async function getCollection() {
 export async function GET() {
   try {
     const col = await getCollection();
-    let items = await col.find({}).toArray();
+    const items = await col.find({}).toArray();
 
-    // Auto-seed if collection is empty
-    if (items.length === 0) {
-      const filePath = path.join(process.cwd(), 'public', 'music', 'background.mp3');
-      if (fs.existsSync(filePath)) {
-        const fileBuffer = fs.readFileSync(filePath);
-        const base64Audio = `data:audio/mp3;base64,${fileBuffer.toString('base64')}`;
-        
-        await col.insertOne({ name: 'GLINT VIBES', src: base64Audio });
-        items = await col.find({}).toArray();
-      }
-    }
-
-    // Format output with string id and fallback for older 'audio' fields
     const formatted = items.map(item => {
       return { 
         id: String(item._id), 
         name: item.name || 'Untitled', 
-        src: item.src || item.audio || ''
+        src: `/api/media?type=music&id=${item._id}`
       };
     });
 

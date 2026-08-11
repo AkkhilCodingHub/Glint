@@ -14,10 +14,8 @@ export async function POST() {
   try {
     const col = await getCollection();
     
-    // Clear all existing products
     await col.deleteMany({});
 
-    // Seed catalog with base64 converted images
     const seeded = initialProducts.map(p => {
       let base64Image = p.image;
       try {

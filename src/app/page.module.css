@@ -73,12 +73,17 @@
   border: none;
 }
 
-
-
 /* 3. Categories */
-.categories {
+.carouselSection {
   padding: 60px 0;
   border-bottom: 1px solid #e5e5e5;
+}
+
+.carouselContainer {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
 }
 
 .categoryList {
@@ -178,8 +183,6 @@
     display: none;
   }
 }
-
-
 
 /* 5. Primary Collections */
 .primaryCollections {

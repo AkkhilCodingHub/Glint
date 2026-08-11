@@ -11,7 +11,7 @@ export default function AnnouncementBar() {
   return (
     <div className="marquee-container">
       <div className="marquee-content">
-        {/* Repeat items multiple times for a seamless loop */}
+        {}
         {[...items, ...items, ...items, ...items].map((item, index) => (
           <span key={index} className="marquee-item">{item}</span>
         ))}

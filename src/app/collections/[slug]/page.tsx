@@ -32,7 +32,6 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   const config = collectionMap[slug];
   const title = config ? config.title : slug.replace(/-/g, ' ').toUpperCase();
 
-  // Fetch products from MongoDB directly on the server side
   let dbProducts: Product[] = [];
   try {
     const client = await clientPromise;

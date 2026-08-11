@@ -9,7 +9,6 @@ export default function LoadingScreen() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    // Only show on the very first visit of this browser session
     const seen = sessionStorage.getItem("glint_intro_done");
     if (seen) return;
 

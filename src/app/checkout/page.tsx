@@ -47,7 +47,6 @@ export default function CheckoutPage() {
     setIsProcessing(true);
 
     try {
-      // 1. Create Order on Server
       const res = await fetch('/api/razorpay/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -60,7 +59,6 @@ export default function CheckoutPage() {
 
       if (!res.ok) throw new Error(order.error || 'Failed to create order');
 
-      // 2. Initialize Razorpay Modal
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_your_key_here',
         amount: order.amount,
@@ -69,9 +67,7 @@ export default function CheckoutPage() {
         description: "Premium Accessories Purchase",
         order_id: order.id,
         handler: function (response: RazorpayResponse) {
-          // Store address for the invoice system
           localStorage.setItem('glint_order_address', JSON.stringify(address));
-          // Success! Redirect to success page
           window.location.href = `/checkout/success?orderId=${order.id}&paymentId=${response.razorpay_payment_id}`;
         },
         prefill: {

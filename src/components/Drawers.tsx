@@ -8,7 +8,7 @@ export default function Drawers() {
     <>
       <NavDrawer />
       <CartDrawer />
-      {/* FilterDrawer can be added here later if needed */}
+      {}
     </>
   );
 }

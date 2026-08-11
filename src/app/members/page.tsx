@@ -13,7 +13,6 @@ export default function MembersPage() {
     e.preventDefault();
     joinClub(email, phone);
     
-    // Trigger Notifications
     try {
       await fetch('/api/notify/membership', {
         method: 'POST',

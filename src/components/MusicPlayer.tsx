@@ -15,8 +15,6 @@ export default function MusicPlayer() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-
-
   useEffect(() => {
     let active = true;
     async function loadMusic() {
@@ -67,7 +65,7 @@ export default function MusicPlayer() {
 
   return (
     <div className={styles.playerContainer}>
-      {/* Prev Button */}
+      {}
       {tracks.length > 1 && (
         <button 
           className={styles.skipBtn} 
@@ -80,7 +78,7 @@ export default function MusicPlayer() {
         </button>
       )}
 
-      {/* Main Play/Pause Button */}
+      {}
       <button 
         className={`${styles.musicBtn} ${isPlaying ? styles.playing : ''}`} 
         onClick={() => setIsPlaying(!isPlaying)}
@@ -100,7 +98,7 @@ export default function MusicPlayer() {
         )}
       </button>
 
-      {/* Next Button */}
+      {}
       {tracks.length > 1 && (
         <button 
           className={styles.skipBtn} 
@@ -113,7 +111,7 @@ export default function MusicPlayer() {
         </button>
       )}
 
-      {/* Song Info Indicator */}
+      {}
       <div className={styles.songInfo}>
         {currentTrack 
           ? `Now Playing: ${currentTrack.name} (${currentIndex + 1}/${tracks.length})` 

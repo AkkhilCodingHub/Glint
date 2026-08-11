@@ -26,7 +26,6 @@ export default function SpinWheelModal() {
   const { applyWheelDiscount } = useCart();
 
   useEffect(() => {
-    // Show modal slightly after page load if the user has not spun yet
     if (!hasSpun) {
       const timer = setTimeout(() => {
         setIsOpen(true);
@@ -42,13 +41,11 @@ export default function SpinWheelModal() {
     
     setIsSpinning(true);
     
-    // Spin at least 5 full times, plus a random offset between 0 and 360
     const randomOffset = Math.floor(Math.random() * 360);
     const newRotation = rotation + (360 * 5) + randomOffset;
     
     setRotation(newRotation);
 
-    // Wait for the animation to finish (4s)
     setTimeout(() => {
       setIsSpinning(false);
       setHasSpun(true);
@@ -82,7 +79,7 @@ export default function SpinWheelModal() {
               transition: isSpinning ? 'transform 4s cubic-bezier(0.25, 0.1, 0.25, 1)' : 'none'
             }}
           >
-            {/* The 4 segments are absolutely positioned and rotated inside the wheel */}
+            {}
             <div className={`${styles.segment} ${styles.segment1}`}>Get ₹100 OFF</div>
             <div className={`${styles.segment} ${styles.segment2}`}>Get ₹200 OFF</div>
             <div className={`${styles.segment} ${styles.segment3}`}>Get ₹100 OFF</div>

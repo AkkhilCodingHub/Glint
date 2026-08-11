@@ -15,7 +15,6 @@ export default function AdminSettings() {
   const [catalogStatus, setCatalogStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Form State
   const [trackName, setTrackName] = useState('');
   const [sourceType, setSourceType] = useState<'file' | 'link'>('file');
   const [trackLink, setTrackLink] = useState('');
@@ -92,7 +91,6 @@ export default function AdminSettings() {
         setTrackName('');
         setTrackLink('');
         setTrackFileBase64('');
-        // Reset file input element if visible
         const fileInput = document.getElementById('musicFileInput') as HTMLInputElement;
         if (fileInput) fileInput.value = '';
 
@@ -170,7 +168,7 @@ export default function AdminSettings() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '30px', margin: '20px 0 40px' }}>
         
-        {/* Playlist Viewer */}
+        {}
         <div style={{ border: '1px solid #111', borderRadius: '6px', padding: '24px', backgroundColor: '#050505', display: 'flex', flexDirection: 'column' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', letterSpacing: '1px' }}>🎵 CURRENT PLAYLIST</h2>
           <p style={{ fontSize: '13px', color: '#888', marginBottom: '20px', lineHeight: '1.5' }}>
@@ -219,7 +217,7 @@ export default function AdminSettings() {
           </div>
         </div>
 
-        {/* Add Track Form */}
+        {}
         <div style={{ border: '1px solid #111', borderRadius: '6px', padding: '24px', backgroundColor: '#050505' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', letterSpacing: '1px' }}>➕ ADD NEW AUDIO TRACK</h2>
           <p style={{ fontSize: '13px', color: '#888', marginBottom: '20px', lineHeight: '1.5' }}>
@@ -293,7 +291,7 @@ export default function AdminSettings() {
         </div>
       </div>
 
-      {/* Database Reset Settings */}
+      {}
       <section style={{ maxWidth: '600px', margin: '20px 0' }}>
         <div style={{ border: '1px solid #111', borderRadius: '6px', padding: '24px', backgroundColor: '#050505' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', letterSpacing: '1px' }}>🗄️ CATALOG DATABASE RESET</h2>

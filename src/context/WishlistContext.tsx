@@ -16,20 +16,17 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [isMounted, setIsMounted] = useState(false);
 
-  // SSR-safe: load from localStorage only after mount.
-  // Setters called inside a named function to satisfy react-hooks/set-state-in-effect.
   useEffect(() => {
     function hydrate() {
       try {
         const saved = localStorage.getItem('glint_wishlist');
         if (saved) setWishlist(JSON.parse(saved));
-      } catch { /* ignore corrupt data */ }
+      } catch {  }
       setIsMounted(true);
     }
     hydrate();
   }, []);
 
-  // Only persist after mount
   useEffect(() => {
     if (!isMounted) return;
     localStorage.setItem('glint_wishlist', JSON.stringify(wishlist));

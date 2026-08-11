@@ -18,7 +18,6 @@ export default function ShopPage({ searchParams }: ShopPageProps) {
     ? products.filter(p => p.category === category)
     : products;
 
-  // Dynamically generate category pills from all available categories in the products list
   const uniqueCategories = Array.from(new Set(products.map(p => p.category)));
   const categories = [
     { name: 'ALL PRODUCTS', slug: 'All' },

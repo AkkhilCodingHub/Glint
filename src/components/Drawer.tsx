@@ -3,7 +3,6 @@
 import React, { useEffect } from 'react';
 import styles from './Drawer.module.css';
 
-
 interface DrawerProps {
   children: React.ReactNode;
   side: 'left' | 'right';
@@ -13,7 +12,6 @@ interface DrawerProps {
 }
 
 export default function Drawer({ children, side, isOpen, onClose, title }: DrawerProps) {
-  // Prevent body scroll when drawer is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';

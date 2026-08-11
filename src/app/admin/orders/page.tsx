@@ -1,19 +1,40 @@
 "use client";
 
 import styles from '../admin.module.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-const mockAllOrders = [
-  { id: 'ORD-2026-001', customer: 'Alex Johnson', address: '123 Luxury St, Mumbai, Maharashtra - 400001', date: 'May 03, 2026', total: 'Rs. 14,900', status: 'PAID', method: 'Razorpay' },
-  { id: 'ORD-2026-002', customer: 'Sarah Williams', address: '45 Fashion Ave, Delhi - 110001', date: 'May 03, 2026', total: 'Rs. 29,900', status: 'PENDING', method: 'Razorpay' },
-  { id: 'ORD-2026-003', customer: 'Michael Chen', address: '88 Cyber Park, Bangalore, Karnataka - 560001', date: 'May 02, 2026', total: 'Rs. 8,900', status: 'PAID', method: 'Razorpay' },
-  { id: 'ORD-2026-004', customer: 'Emma Davis', address: '12 Emerald Rd, Jaipur, Rajasthan - 302001', date: 'May 01, 2026', total: 'Rs. 45,000', status: 'PAID', method: 'Razorpay' },
-  { id: 'ORD-2026-005', customer: 'John Smith', address: '77 Royal Enclave, Pune, Maharashtra - 411001', date: 'April 30, 2026', total: 'Rs. 12,500', status: 'CANCELLED', method: 'Razorpay' },
-];
+interface Order {
+  id: string;
+  customer: string;
+  address: string;
+  date: string;
+  method: string;
+  total: string;
+  status: string;
+}
 
 export default function AdminOrders() {
+  const [orders, setOrders] = useState<Order[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('All Status');
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadOrders() {
+      try {
+        const res = await fetch('/api/orders');
+        if (res.ok) {
+          const data = await res.json();
+          setOrders(data);
+        }
+      } catch (err) {
+        console.error('Failed to fetch orders:', err);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    loadOrders();
+  }, []);
 
   const handleExport = () => {
     const headers = ['Order ID', 'Customer', 'Address', 'Date', 'Payment Method', 'Total', 'Status'];
@@ -32,10 +53,10 @@ export default function AdminOrders() {
     URL.revokeObjectURL(url);
   };
 
-  const filteredOrders = mockAllOrders.filter(order => {
-    const matchesSearch = order.id.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                         order.customer.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStatus = statusFilter === 'All Status' || order.status === statusFilter.toUpperCase();
+  const filteredOrders = orders.filter(order => {
+    const matchesSearch = (order.id || '').toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          (order.customer || '').toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesStatus = statusFilter === 'All Status' || (order.status || '').toUpperCase() === statusFilter.toUpperCase();
     return matchesSearch && matchesStatus;
   });
 
@@ -65,52 +86,58 @@ export default function AdminOrders() {
               <option>Pending</option>
               <option>Cancelled</option>
             </select>
-            <button className={styles.actionBtn} onClick={handleExport}>Export CSV</button>
+            <button className={styles.actionBtn} onClick={handleExport} disabled={filteredOrders.length === 0}>Export CSV</button>
           </div>
         </div>
 
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Customer</th>
-              <th>Shipping Address</th>
-              <th>Date</th>
-              <th>Payment Method</th>
-              <th>Total</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredOrders.map((order) => (
-              <tr key={order.id}>
-                <td>{order.id}</td>
-                <td>{order.customer}</td>
-                <td style={{ maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={order.address}>
-                  {order.address}
-                </td>
-                <td>{order.date}</td>
-                <td>{order.method}</td>
-                <td>{order.total}</td>
-                <td>
-                  <span className={`${styles.status} ${
-                    order.status === 'PAID' ? styles.statusPaid : 
-                    order.status === 'PENDING' ? styles.statusPending : 
-                    styles.statusCancelled
-                  }`}>
-                    {order.status}
-                  </span>
-                </td>
-                <td>
-                  <button className={styles.editBtn}>View Details</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {filteredOrders.length === 0 && (
-          <div className={styles.emptyState}>No orders found matching your criteria.</div>
+        {isLoading ? (
+          <div className={styles.emptyState}>Loading orders...</div>
+        ) : (
+          <>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Shipping Address</th>
+                  <th>Date</th>
+                  <th>Payment Method</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredOrders.map((order) => (
+                  <tr key={order.id}>
+                    <td>{order.id}</td>
+                    <td>{order.customer}</td>
+                    <td style={{ maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={order.address}>
+                      {order.address}
+                    </td>
+                    <td>{order.date}</td>
+                    <td>{order.method}</td>
+                    <td>{order.total}</td>
+                    <td>
+                      <span className={`${styles.status} ${
+                        order.status === 'PAID' ? styles.statusPaid : 
+                        order.status === 'PENDING' ? styles.statusPending : 
+                        styles.statusCancelled
+                      }`}>
+                        {order.status}
+                      </span>
+                    </td>
+                    <td>
+                      <button className={styles.editBtn}>View Details</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {filteredOrders.length === 0 && (
+              <div className={styles.emptyState}>No orders found matching your criteria.</div>
+            )}
+          </>
         )}
       </section>
     </>

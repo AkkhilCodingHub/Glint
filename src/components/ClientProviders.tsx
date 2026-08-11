@@ -22,7 +22,6 @@ import Drawers from "@/components/Drawers";
 import LoadingScreen from "@/components/LoadingScreen";
 import { ReactNode } from "react";
 
-// Below-fold / client-only — split into separate chunks, never in SSR bundle
 const MusicPlayer = dynamic(() => import("@/components/MusicPlayer"), {
   ssr: false,
 });

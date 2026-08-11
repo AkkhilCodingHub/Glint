@@ -16,10 +16,8 @@ export default function AddToCartSection({ product }: AddToCartSectionProps) {
   const { openDrawer } = useUI();
 
   const handleAddToCart = () => {
-    // Add once, then update quantity if > 1
     addToCart(product);
     if (quantity > 1) {
-      // addToCart always increments by 1, so call multiple times
       for (let i = 1; i < quantity; i++) {
         addToCart(product);
       }
@@ -29,7 +27,6 @@ export default function AddToCartSection({ product }: AddToCartSectionProps) {
 
   const handleBuyNow = () => {
     handleAddToCart();
-    // Give cart a tick to update, then navigate
     setTimeout(() => {
       window.location.href = '/checkout';
     }, 100);

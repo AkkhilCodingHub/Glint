@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles.grid}>
-          {/* Join the Team */}
+          {}
           <div className={styles.column}>
             <h3 className={styles.title}>JOIN THE TEAM</h3>
             <p className={styles.text}>Be the first in line for new drops, limited offers, and VIP community events</p>
@@ -16,7 +16,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Customer Support */}
+          {}
           <div className={styles.column}>
             <h3 className={styles.title}>CUSTOMER SUPPORT</h3>
             <div className={styles.links}>
@@ -28,7 +28,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Explore */}
+          {}
           <div className={styles.column}>
             <h3 className={styles.title}>EXPLORE</h3>
             <div className={styles.links}>
@@ -40,7 +40,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Shop */}
+          {}
           <div className={styles.column}>
             <h3 className={styles.title}>SHOP</h3>
             <div className={styles.links}>

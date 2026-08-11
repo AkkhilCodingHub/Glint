@@ -62,9 +62,9 @@ export default function NavDrawer() {
       title="MENU"
     >
       <div className={styles.navContainer}>
-        {/* Accordion Sections */}
+        {}
         <div className={styles.accordionGroup}>
-          {/* GLINT (Jewellery) - Keep as accordion */}
+          {}
           <div className={styles.section}>
             <button 
               className={`${styles.sectionTitle} ${openSection === 'jewellery' ? styles.active : ''}`}
@@ -89,7 +89,7 @@ export default function NavDrawer() {
             )}
           </div>
 
-          {/* GLINT APPAREL - Direct Link to Coming Soon */}
+          {}
           <div className={styles.section}>
             <Link 
               href="/apparel-coming-soon" 
@@ -102,7 +102,7 @@ export default function NavDrawer() {
           </div>
         </div>
 
-        {/* Utility Links */}
+        {}
         <div className={styles.utility}>
           {utilityLinks.map((link) => (
             <Link 

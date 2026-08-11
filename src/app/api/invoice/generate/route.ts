@@ -5,8 +5,6 @@ export async function POST(request: Request) {
   try {
     const { orderId } = await request.json();
 
-    // In a real app, you would fetch order details from your database here
-    // Mocking order data based on the ID
     const mockOrderData = {
       id: orderId,
       customer: 'Alex Johnson', // Default for now
