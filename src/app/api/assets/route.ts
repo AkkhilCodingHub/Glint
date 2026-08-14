@@ -14,7 +14,7 @@ export async function GET() {
     const col = await getCollection();
     let record = await col.findOne({ name: 'theme_assets' });
 
-    if (!record) {
+    if (!record || !record.data || Object.keys(record.data).length === 0) {
       const assetsMap: Record<string, string> = {
         hero_image: '/catalog/sunny_ultra_widescreen.png',
         main_page_1: '/catalog/main page pic/WhatsApp Image 2026-05-03 at 5.11.07 PM.jpeg',
@@ -36,13 +36,16 @@ export async function GET() {
             const ext = path.extname(relativePath).toLowerCase();
             const mimeType = ext === '.png' ? 'image/png' : 'image/jpeg';
             base64Assets[key] = `data:${mimeType};base64,${fileBuffer.toString('base64')}`;
+          } else {
+            const svgPlaceholder = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="100%" height="100%" fill="#09090b"/><text x="50%" y="50%" fill="#a1a1aa" font-family="sans-serif" font-size="24" text-anchor="middle">GLINT - ${key}</text></svg>`;
+            base64Assets[key] = `data:image/svg+xml;base64,${Buffer.from(svgPlaceholder).toString('base64')}`;
           }
         } catch (err) {
           console.error(`Failed to encode theme asset ${key}:`, err);
         }
       }
 
-      await col.insertOne({ name: 'theme_assets', data: base64Assets });
+      await col.updateOne({ name: 'theme_assets' }, { $set: { data: base64Assets } }, { upsert: true });
       record = await col.findOne({ name: 'theme_assets' });
     }
 
