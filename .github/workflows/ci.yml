@@ -10,17 +10,6 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
-    services:
-      mongodb:
-        image: mongo:latest
-        ports:
-          - 27017:27017
-
-    env:
-      MONGODB_URI: mongodb://localhost:27017/glint
-      AUTH_SECRET: test_auth_secret_for_ci_build_verification_12345678
-      AUTH_TRUST_HOST: "true"
-
     steps:
     - name: Checkout Repository
       uses: actions/checkout@v4
@@ -32,7 +21,10 @@ jobs:
         cache: 'npm'
 
     - name: Install Dependencies
-      run: npm ci || npm install
+      run: npm install
 
-    - name: Run Next.js Production Build
+    - name: Run ESLint Linter
+      run: npm run lint
+
+    - name: Run Next.js Build
       run: npm run build
