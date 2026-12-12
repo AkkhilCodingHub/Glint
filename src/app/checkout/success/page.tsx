@@ -18,10 +18,14 @@ function SuccessContent() {
   const paymentId = searchParams.get('paymentId');
 
   useEffect(() => {
-    if (orderId && items.length > 0 && !downloaded) {
+    const storedLastItems = localStorage.getItem('glint_last_order_items');
+    const parsedLastItems = storedLastItems ? JSON.parse(storedLastItems) : [];
+    const activeItems = items.length > 0 ? items : parsedLastItems;
+
+    if (orderId && activeItems.length > 0 && !downloaded) {
       const triggerDownload = async () => {
-        const snapshotItems = [...items];
-        const snapshotTotal = finalTotal > 0 ? finalTotal : subtotal;
+        const storedTotal = localStorage.getItem('glint_last_order_total');
+        const snapshotTotal = finalTotal > 0 ? finalTotal : (storedTotal ? Number(storedTotal) : subtotal);
         const storedAddress = localStorage.getItem('glint_order_address');
         const parsedAddress = storedAddress ? JSON.parse(storedAddress) : null;
 
@@ -31,7 +35,7 @@ function SuccessContent() {
           address: parsedAddress ? `${parsedAddress.street}, ${parsedAddress.city}, ${parsedAddress.state} - ${parsedAddress.pincode}` : "Not Provided",
           phone: parsedAddress?.phone || "Not Provided",
           date: new Date().toLocaleDateString(),
-          items: snapshotItems.map(item => ({
+          items: activeItems.map((item: { name: string; quantity: number; price: number }) => ({
             name: item.name,
             quantity: item.quantity,
             price: item.price

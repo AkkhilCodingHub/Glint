@@ -8,6 +8,17 @@
   gap: 12px;
 }
 
+.glassPill :global(.glass) {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .musicBtn {
   width: 40px;
   height: 40px;
@@ -114,5 +125,16 @@
 .skipBtn:hover {
   background-color: #000;
   color: #fff;
+}
+
+@media (max-width: 768px) {
+  .playerContainer {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .songInfo {
+    display: none;
+  }
 }
 

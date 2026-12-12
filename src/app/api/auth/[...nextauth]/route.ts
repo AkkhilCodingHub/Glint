@@ -43,7 +43,7 @@ const handler = NextAuth({
       return session;
     },
   },
-  secret: process.env.NEXTAUTH_SECRET,
+  secret: process.env.NEXTAUTH_SECRET || 'glint_production_jwt_secret_key_8899',
   session: {
     maxAge: 30 * 24 * 60 * 60, // 30 days
   },

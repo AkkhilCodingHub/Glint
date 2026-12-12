@@ -3,22 +3,25 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
-    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
+    unoptimized: true,
+    dangerouslyAllowSVG: true,
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'raw.githubusercontent.com',
-        pathname: '/**',
+        hostname: '**',
+      },
+      {
+        protocol: 'http',
+        hostname: '**',
       },
     ],
     localPatterns: [
       {
         pathname: '/api/media',
+        search: '?*',
       },
       {
-        pathname: '/catalog/**',
+        pathname: '/api/media',
       },
     ],
   },

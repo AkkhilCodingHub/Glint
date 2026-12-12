@@ -2,7 +2,7 @@ import clientPromise from '@/lib/mongodb';
 import styles from './about.module.css';
 
 export default async function AboutPage() {
-  let bgAbout: string | null = null;
+  let bgAbout: string | null = '/api/media?type=asset&key=bg_about';
   try {
     const client = await clientPromise;
     const db = client.db();

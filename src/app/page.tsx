@@ -7,6 +7,7 @@ import styles from './page.module.css';
 import { useProducts } from '@/context/ProductContext';
 import MarqueeSection from '@/components/MarqueeSection';
 import ProductCard from '@/components/ProductCard';
+import LiquidGlassSurface from '@/components/LiquidGlassSurface';
 import dynamic from 'next/dynamic';
 
 const SpinWheelModal = dynamic(() => import('@/components/SpinWheelModal'), {
@@ -16,6 +17,7 @@ const SpinWheelModal = dynamic(() => import('@/components/SpinWheelModal'), {
 export default function Home() {
   const { products } = useProducts();
   const categoryListRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const [assets, setAssets] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -53,27 +55,27 @@ export default function Home() {
   const categories = [
     { 
       name: 'BEST SELLERS', 
-      image: getProductImage('1', assets.bg_cuban || '/catalog/WhatsApp Image 2026-04-29 at 10.46.35 PM.jpeg') 
+      image: getProductImage('1', assets.main_page_1 || '/api/media?type=asset&key=main_page_1') 
     },
     { 
       name: 'CHAINS', 
-      image: getProductImage('2', assets.bg_cuban || '/catalog/WhatsApp Image 2026-04-29 at 10.46.50 PM (1).jpeg') 
+      image: getProductImage('2', assets.bg_cuban || '/api/media?type=asset&key=bg_cuban') 
     },
     { 
       name: 'WATCHES', 
-      image: getProductImage('3', assets.bg_cuban || '/catalog/WhatsApp Image 2026-04-29 at 10.47.16 PM (1).jpeg') 
+      image: getProductImage('3', assets.main_page_4 || '/api/media?type=asset&key=main_page_4') 
     },
     { 
       name: 'BRACELETS', 
-      image: getProductImage('5', assets.bg_cuban || '/catalog/WhatsApp Image 2026-04-29 at 10.47.04 PM (1).jpeg') 
+      image: getProductImage('8', assets.main_page_3 || '/api/media?type=asset&key=main_page_3') 
     },
     { 
       name: 'RINGS', 
-      image: getProductImage('4', assets.bg_cuban || '/catalog/WhatsApp Image 2026-04-29 at 10.47.05 PM.jpeg') 
+      image: getProductImage('4', assets.main_page_2 || '/api/media?type=asset&key=main_page_2') 
     },
     { 
       name: 'EARRINGS', 
-      image: getProductImage('6', assets.bg_cuban || '/catalog/WhatsApp Image 2026-04-29 at 10.47.13 PM.jpeg') 
+      image: getProductImage('6', assets.main_page_5 || '/api/media?type=asset&key=main_page_5') 
     },
   ];
 
@@ -84,11 +86,11 @@ export default function Home() {
     <>
       <SpinWheelModal />
       <div className={styles.home}>
-        {}
-        <section className={styles.hero}>
+        {/* HERO SECTION */}
+        <section ref={heroRef} className={styles.hero}>
           <div className={styles.heroSlide}>
             <Image 
-              src={assets.hero_image || "/catalog/sunny_ultra_widescreen.png"} 
+              src={assets.hero_image || "/api/media?type=asset&key=hero_image"} 
               alt="Hero" 
               fill 
               sizes="100vw"
@@ -96,23 +98,46 @@ export default function Home() {
               priority
             />
             <div className={styles.heroOverlay}>
-              <div className={styles.heroContent}>
-                <span className={styles.heroTag}>NEW DROP AVAILABLE</span>
-                <h1 className={styles.heroTitle}>GLINT CORE COLLECTION 1.0</h1>
-                <p className={styles.heroSubtitle}>Engineered for those who define the culture.</p>
-                <div className={styles.heroButtons}>
-                  <Link href="/shop" className={styles.primaryBtn}>SHOP NOW</Link>
-                  <Link href="/story" className={styles.secondaryBtn}>OUR STORY</Link>
-                </div>
+              <h1 className={styles.heroTitle}>AURA IS EVERYTHING.</h1>
+              <div className={styles.heroBtns}>
+                <Link href="/shop" className={styles.heroGlassLink}>
+                  <LiquidGlassSurface
+                    mouseContainer={heroRef}
+                    cornerRadius={999}
+                    padding="16px 38px"
+                    displacementScale={64}
+                    blurAmount={0.09}
+                    saturation={155}
+                    aberrationIntensity={2.2}
+                    elasticity={0.28}
+                    className={styles.heroGlassPrimary}
+                  >
+                    <span className={styles.heroBtnText}>SHOP NOW</span>
+                  </LiquidGlassSurface>
+                </Link>
+                <Link href="/about" className={styles.heroGlassLink}>
+                  <LiquidGlassSurface
+                    mouseContainer={heroRef}
+                    cornerRadius={999}
+                    padding="16px 38px"
+                    displacementScale={56}
+                    blurAmount={0.08}
+                    saturation={140}
+                    aberrationIntensity={1.8}
+                    elasticity={0.24}
+                  >
+                    <span className={styles.heroBtnText}>THE VISION</span>
+                  </LiquidGlassSurface>
+                </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {}
+        {/* MARQUEE */}
         <MarqueeSection text="FORTY FLIPPIN' SALE - UPTO 40% OFF" />
 
-        {}
+        {/* SHOP BY CATEGORY */}
         <section className={styles.carouselSection}>
           <div className="container">
             <h2 className={styles.sectionTitle}>SHOP BY CATEGORY</h2>
@@ -140,38 +165,61 @@ export default function Home() {
           </div>
         </section>
 
-        {}
+        {/* PRIMARY COLLECTIONS */}
         <section className={styles.primaryCollections}>
           <div className="container">
             <div className={styles.collectionGrid3}>
               <Link href="/shop" className={styles.collectionCard}>
-                <Image src={assets.main_page_1 || "/catalog/main page pic/WhatsApp Image 2026-05-03 at 5.11.07 PM.jpeg"} alt="Glint" fill sizes="(max-width: 768px) 100vw, 33vw" />
-                <div className={styles.collectionLabel}>SHOP GLINT</div>
+                <Image src={assets.main_page_1 || "/api/media?type=asset&key=main_page_1"} alt="Glint" fill sizes="(max-width: 768px) 100vw, 33vw" />
+                <div className={styles.collectionLabel}>
+                  <LiquidGlassSurface cornerRadius={999} padding="10px 22px" displacementScale={48} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                    <span className={styles.collectionLabelText}>SHOP GLINT</span>
+                  </LiquidGlassSurface>
+                </div>
               </Link>
               <Link href="/shop" className={styles.collectionCard}>
-                <Image src={assets.main_page_2 || "/catalog/main page pic/WhatsApp Image 2026-05-03 at 5.11.07 PM (1).jpeg"} alt="Glint Apparel" fill sizes="(max-width: 768px) 100vw, 33vw" />
-                <div className={styles.collectionLabel}>SHOP GLINT APPAREL</div>
+                <Image src={assets.main_page_2 || "/api/media?type=asset&key=main_page_2"} alt="Glint Apparel" fill sizes="(max-width: 768px) 100vw, 33vw" />
+                <div className={styles.collectionLabel}>
+                  <LiquidGlassSurface cornerRadius={999} padding="10px 22px" displacementScale={48} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                    <span className={styles.collectionLabelText}>SHOP GLINT APPAREL</span>
+                  </LiquidGlassSurface>
+                </div>
               </Link>
               <Link href="/shop" className={styles.collectionCard}>
-                <Image src={assets.main_page_3 || "/catalog/main page pic/WhatsApp Image 2026-05-03 at 5.11.07 PM (2).jpeg"} alt="Glint Essentials" fill sizes="(max-width: 768px) 100vw, 33vw" />
-                <div className={styles.collectionLabel}>SHOP GLINT ESSENTIALS</div>
+                <Image src={assets.main_page_3 || "/api/media?type=asset&key=main_page_3"} alt="Glint Essentials" fill sizes="(max-width: 768px) 100vw, 33vw" />
+                <div className={styles.collectionLabel}>
+                  <LiquidGlassSurface cornerRadius={999} padding="10px 22px" displacementScale={48} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                    <span className={styles.collectionLabelText}>SHOP GLINT ESSENTIALS</span>
+                  </LiquidGlassSurface>
+                </div>
               </Link>
             </div>
           </div>
         </section>
 
-        {}
+        {/* REFERRAL PROMO */}
         <section className={styles.referral}>
           <div className="container">
             <div className={styles.referralBox}>
               <h2 className={styles.referralTitle}>REFER & EARN</h2>
               <p className={styles.referralText}>Share the love and get rewarded when your friends make a purchase!</p>
-              <Link href="/members" className={styles.referralBtn}>BECOME A MEMBER</Link>
+              <Link href="/members" className={styles.referralGlassLink}>
+                <LiquidGlassSurface
+                  cornerRadius={999}
+                  padding="16px 40px"
+                  displacementScale={55}
+                  blurAmount={0.09}
+                  saturation={150}
+                  elasticity={0.24}
+                >
+                  <span className={styles.heroBtnText}>BECOME A MEMBER</span>
+                </LiquidGlassSurface>
+              </Link>
             </div>
           </div>
         </section>
 
-        {}
+        {/* TOP PICKS / BEST SELLERS */}
         <section className={styles.primaryCollections}>
           <div className="container">
             <h2 style={{ fontFamily: 'var(--font-condensed, sans-serif)', fontSize: '28px', letterSpacing: '3px', marginBottom: '30px', textAlign: 'center' }}>TOP PICKS</h2>
@@ -191,17 +239,25 @@ export default function Home() {
           </div>
         </section>
 
-        {}
+        {/* SECONDARY COLLECTIONS */}
         <section className={styles.secondaryCollections}>
           <div className="container">
             <div className={styles.collectionGrid2}>
               <Link href="/shop" className={styles.collectionCardLg}>
-                <Image src={assets.main_page_4 || "/catalog/main page pic/WhatsApp Image 2026-05-03 at 5.11.09 PM.jpeg"} alt="Most Wanted" fill sizes="(max-width: 768px) 100vw, 50vw" />
-                <div className={styles.collectionLabelLg}>SHOP MOST WANTED</div>
+                <Image src={assets.main_page_4 || "/api/media?type=asset&key=main_page_4"} alt="Most Wanted" fill sizes="(max-width: 768px) 100vw, 50vw" />
+                <div className={styles.collectionLabelLg}>
+                  <LiquidGlassSurface cornerRadius={999} padding="12px 28px" displacementScale={52} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                    <span className={styles.collectionLabelLgText}>SHOP MOST WANTED</span>
+                  </LiquidGlassSurface>
+                </div>
               </Link>
               <Link href="/shop" className={styles.collectionCardLg}>
-                <Image src={assets.main_page_5 || "/catalog/main page pic/WhatsApp Image 2026-05-03 at 5.11.11 PM.jpeg"} alt="Flash Sale" fill sizes="(max-width: 768px) 100vw, 50vw" />
-                <div className={styles.collectionLabelLg}>SHOP FLASH SALE</div>
+                <Image src={assets.main_page_5 || "/api/media?type=asset&key=main_page_5"} alt="Flash Sale" fill sizes="(max-width: 768px) 100vw, 50vw" />
+                <div className={styles.collectionLabelLg}>
+                  <LiquidGlassSurface cornerRadius={999} padding="12px 28px" displacementScale={52} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                    <span className={styles.collectionLabelLgText}>SHOP FLASH SALE</span>
+                  </LiquidGlassSurface>
+                </div>
               </Link>
             </div>
           </div>
@@ -212,12 +268,22 @@ export default function Home() {
           className={styles.membersClubBanner}
           style={assets.bg_cuban ? { backgroundImage: `url(${assets.bg_cuban})` } : undefined}
         >
-          <div className={styles.membersClubContent}>
-            <p className={styles.membersClubSubtitle}>LOYAL TO THE VISION</p>
-            <h2 className={styles.membersClubTitle}>JOIN THE MEMBERS CLUB</h2>
-            <p className={styles.membersClubText}>The most exclusive club in the game. Applications now open.</p>
-            <Link href="/members" className={styles.membersClubBtn}>FIND OUT MORE</Link>
-          </div>
+          <LiquidGlassSurface
+            cornerRadius={28}
+            padding="44px 48px"
+            displacementScale={55}
+            blurAmount={0.1}
+            saturation={145}
+            elasticity={0.08}
+            className={styles.membersClubGlass}
+          >
+            <div className={styles.membersClubContent}>
+              <p className={styles.membersClubSubtitle}>LOYAL TO THE VISION</p>
+              <h2 className={styles.membersClubTitle}>JOIN THE MEMBERS CLUB</h2>
+              <p className={styles.membersClubText}>The most exclusive club in the game. Applications now open.</p>
+              <Link href="/members" className={styles.membersClubBtn}>FIND OUT MORE</Link>
+            </div>
+          </LiquidGlassSurface>
         </section>
       </div>
     </>

@@ -3,7 +3,12 @@
   top: 0;
   left: 0;
   z-index: 1000;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease;
+  pointer-events: none;
+}
+
+.header > * {
+  pointer-events: auto;
 }
 
 .sticky {
@@ -14,35 +19,51 @@
   position: fixed;
 }
 
+.navbarShell {
+  max-width: 1400px;
+  margin: 12px auto 0;
+  padding: 0 20px;
+}
+
+.glassNav {
+  border-radius: 999px;
+}
+
 .transparent {
-  color: #fff;
+  color: #ffffff;
 }
 
-.transparent .navbar {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.transparent .iconBtn {
-  color: #fff;
+.transparent .iconBtn,
+.transparent .cartBtn,
+.transparent .logoText,
+.transparent .currency {
+  color: #ffffff;
 }
 
 .solid {
-  background-color: #ffffff;
-  color: #000;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  color: #111111;
 }
 
-.solid .navbar {
-  background-color: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
+.solid .iconBtn,
+.solid .cartBtn,
+.solid .logoText,
+.solid .currency {
+  color: #111111;
 }
 
-.solid .iconBtn {
-  color: #000;
+.solid .glassNav :global(.glass) {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+.transparent .glassNav :global(.glass) {
+  background: rgba(15, 15, 18, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 .announcement {
-  background-color: #000;
+  background-color: #000000;
   color: #ffffff;
   padding: 8px 0;
   font-size: 11px;
@@ -67,8 +88,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 24px;
-  transition: background-color 0.3s ease, border-bottom 0.3s ease;
+  width: 100%;
 }
 
 .left, .right {
@@ -109,10 +129,16 @@
   letter-spacing: 2px;
 }
 
-.iconBtn {
+.iconBtn,
+.cartBtn {
   display: flex;
   align-items: center;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, opacity 0.2s ease;
+}
+
+.iconBtn:hover,
+.cartBtn:hover {
+  opacity: 0.72;
 }
 
 .currency {
@@ -145,11 +171,39 @@
 }
 
 @media (max-width: 768px) {
-  .navbar {
-    padding: 12px 16px;
+  .navbarShell {
+    margin: 8px auto 0;
+    padding: 0 12px;
   }
-  
-  .menuLabel, .currency {
+
+  .left, .right {
+    gap: 12px;
+  }
+
+  .menuLabel {
     display: none;
+  }
+
+  .currency {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbarShell {
+    padding: 0 8px;
+  }
+
+  .glassNav :global(.glass) {
+    padding: 8px 14px !important;
+  }
+
+  .left, .right {
+    gap: 10px;
+  }
+
+  .logoText {
+    font-size: 22px;
+    letter-spacing: 1.5px;
   }
 }

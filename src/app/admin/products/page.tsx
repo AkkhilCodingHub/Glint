@@ -31,7 +31,7 @@ export default function AdminProducts() {
     name: '',
     category: 'Jewelry',
     price: '',
-    image: '/catalog/WhatsApp Image 2026-04-29 at 10.46.35 PM.jpeg' // Default image
+    image: '/api/media?type=asset&key=hero_image'
   });
 
   const handleDelete = (id: string) => {
@@ -62,7 +62,7 @@ export default function AdminProducts() {
       details: ['Premium Quality', 'Designed for Glint']
     });
     setIsModalOpen(false);
-    setNewProduct({ name: '', category: 'Jewelry', price: '', image: '/catalog/WhatsApp Image 2026-04-29 at 10.46.35 PM.jpeg' });
+    setNewProduct({ name: '', category: 'Jewelry', price: '', image: '/api/media?type=asset&key=hero_image' });
   };
 
   const filteredProducts = products.filter(p => {

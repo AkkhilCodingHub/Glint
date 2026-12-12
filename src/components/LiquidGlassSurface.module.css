@@ -1,0 +1,90 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+.sizer {
+  visibility: hidden;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fullWidth .sizer {
+  display: flex;
+  width: 100%;
+}
+
+.fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.fullWidth .fallback {
+  display: flex;
+  width: 100%;
+}
+
+.innerContent {
+  font-family: var(--font-main), sans-serif;
+  font-size: inherit;
+  line-height: normal;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Support utility classes emitted by liquid-glass-react when Tailwind is not present */
+.wrapper :global(.bg-black.opacity-0) {
+  display: none;
+}
+
+.wrapper :global(.bg-black.opacity-20) {
+  background-color: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.wrapper :global(.bg-black.opacity-100) {
+  background-color: rgba(0, 0, 0, 0.35);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.wrapper :global(.cursor-pointer) {
+  cursor: pointer;
+}
+
+.wrapper :global(.glass) {
+  max-width: 100%;
+}
+
+.fullWidth :global(.relative) {
+  width: 100%;
+}
+
+.fullWidth :global(.glass) {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.fullWidth :global(.glass) > div {
+  width: 100%;
+}

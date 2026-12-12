@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url('/catalog/WhatsApp Image 2026-04-29 at 10.47.05 PM.jpeg');
+  background: linear-gradient(135deg, #18181b 0%, #09090b 100%);
   background-size: cover;
   background-position: center;
 }

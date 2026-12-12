@@ -10,40 +10,41 @@ async function getCollection() {
   return db.collection('products');
 }
 
+function resolveImage(img: string): string {
+  if (img.startsWith('data:') || img.startsWith('http')) return img;
+  if (img.startsWith('/')) {
+    const diskPath = path.join(process.cwd(), 'public', img);
+    if (fs.existsSync(diskPath)) {
+      const ext = path.extname(diskPath).toLowerCase();
+      const mime = ext === '.png' ? 'image/png' : 'image/jpeg';
+      const b64 = fs.readFileSync(diskPath).toString('base64');
+      return `data:${mime};base64,${b64}`;
+    }
+  }
+  return img;
+}
+
 export async function POST() {
   try {
     const col = await getCollection();
     
+    // Clear all existing products
     await col.deleteMany({});
 
-    const seeded = initialProducts.map(p => {
-      let base64Image = p.image;
-      try {
-        if (p.image.startsWith('/')) {
-          const filePath = path.join(process.cwd(), 'public', p.image);
-          if (fs.existsSync(filePath)) {
-            const fileBuffer = fs.readFileSync(filePath);
-            const ext = path.extname(p.image).toLowerCase();
-            const mimeType = ext === '.png' ? 'image/png' : ext === '.gif' ? 'image/gif' : 'image/jpeg';
-            base64Image = `data:${mimeType};base64,${fileBuffer.toString('base64')}`;
-          }
-        }
-      } catch (err) {
-        console.error('Error encoding product image during reset:', err);
-      }
-      return {
-        name: p.name,
-        price: p.price,
-        image: base64Image,
-        category: p.category,
-        description: p.description,
-        details: p.details
-      };
-    });
+    // Seed initial products directly to MongoDB with real image data
+    const seeded = initialProducts.map(p => ({
+      name: p.name,
+      price: p.price,
+      image: resolveImage(p.image),
+      category: p.category,
+      description: p.description,
+      isEarlyAccess: p.isEarlyAccess || false,
+      details: p.details || []
+    }));
 
     await col.insertMany(seeded);
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, count: seeded.length });
   } catch (error) {
     console.error('Database Reset Catalog Error:', error);
     return NextResponse.json({ error: 'Failed to reset catalog' }, { status: 500 });

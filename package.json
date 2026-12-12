@@ -12,6 +12,7 @@
   "dependencies": {
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.7",
+    "liquid-glass-react": "^1.1.1",
     "mongodb": "^7.5.0",
     "next": "16.2.4",
     "next-auth": "^4.24.14",

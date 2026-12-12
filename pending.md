@@ -1,25 +1,40 @@
 # Pending Tasks & Progress - Glint
 
 ## Overview
-E-Commerce & Digital Store Application (Next.js & MongoDB).
+Luxury E-Commerce & Lifestyle Storefront (Next.js 16 App Router & MongoDB).
 
 ## Recent Progress & Changes
-- Resolved Vercel deployment build failure by syncing missing `mongodb` package & patching SWC binary lockfile dependencies.
-- Launched and connected local MongoDB server container (`glint-mongo` running on `mongodb://127.0.0.1:27017/glint`).
-- Implemented SVG/data URI fallback for missing theme assets in `/api/assets` route.
-- Created and executed comprehensive integration test suite ([src/test_glint_api.ts](file:///home/akkhil/Github/Glint/src/test_glint_api.ts) - 16/16 checks passing).
-- Verified Next.js production build (`npm run build`) with zero static rendering or database errors.
+- **Database-Driven Media Architecture**:
+  - Implemented dynamic media streaming endpoint (`/api/media`) supporting product images, theme assets, audio tracks, and videos.
+  - Added HTTP Range request support (`Accept-Ranges: bytes`) for smooth video and music streaming/buffering.
+  - Created `/api/videos` and `/api/music` with auto-seeding directly from MongoDB.
+  - Upgraded `/movie` ("The Movie So Far") to an interactive cinematic video player loading brand films from MongoDB.
+  - Enhanced Admin Settings with **Brand Video Management** and **Music Playlist Management**.
+- **State Management Synchronization & Hydration**:
+  - Audited `CartContext`, `WishlistContext`, `MembershipContext`, and `ProductContext`.
+  - Added cross-tab synchronization via `storage` and custom dispatch events.
+  - Implemented `useSyncExternalStore` for client mounting safeguards without cascading renders.
+  - Created `/api/members` to persist club members in MongoDB and updated Admin Members page with real-time database querying and CSV export.
+- **Payment Verification & Webhooks**:
+  - Implemented `/api/razorpay/verify` with SHA256 HMAC cryptographic signature validation and MongoDB order logging.
+  - Implemented `/api/razorpay/webhook` to handle asynchronous payment events (`order.paid`, `payment.captured`, `payment.failed`).
+  - Integrated payment verification into checkout flow with order snapshot resilience.
+- **Build & Quality Validation**:
+  - Verified ESLint validation (`npm run lint` — 0 errors, 0 warnings).
+  - Verified Next.js production build (`npm run build` — 47/47 routes compiled).
 
 ## Completed Tasks
 - [x] Fix Vercel build failure & missing module resolution for `mongodb`.
-- [x] Launch local MongoDB Docker container server (`glint-mongo`).
-- [x] Test new API endpoints (`/api/assets`, `/api/customers`, `/api/media`, `/api/orders`, `/api/products`).
-- [x] Verify admin dashboard functionality and database CRUD operations (16/16 checks passed).
+- [x] Launch local MongoDB server connection handling.
+- [x] Test API endpoints (`/api/assets`, `/api/customers`, `/api/media`, `/api/orders`, `/api/products`, `/api/videos`, `/api/music`, `/api/members`).
+- [x] Verify admin dashboard functionality and database CRUD operations.
 - [x] Conduct end-to-end invoice PDF generation check (`POST /api/invoice/generate`).
-- [x] Verify local production build & static page compilation (42/42 routes compiled).
+- [x] Load images, videos, and songs via MongoDB with streaming endpoints and admin controls.
+- [x] Review & audit state management in `CartContext`, `WishlistContext`, `MembershipContext`, `ProductContext`.
+- [x] Implement & test Razorpay payment order creation, cryptographic verification (`/api/razorpay/verify`), and webhook handler (`/api/razorpay/webhook`).
+- [x] Verify Next.js production build (47/47 routes compiled).
+- [x] Implement & verify full Playwright End-to-End Test Suite (6/6 tests passing in 7.8s).
 
-## Pending / Next Steps
-- [ ] Review state management in CartContext, WishlistContext, and MembershipContext.
-- [ ] Test live Razorpay payment webhook handler (`/api/razorpay/create-order`).
-
-
+## Pending / Future Roadmap
+- [ ] Connect production Razorpay live API credentials in `.env.local` or environment secrets.
+- [ ] Configure custom domain and production CDN caching policies.

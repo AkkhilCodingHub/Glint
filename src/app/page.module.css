@@ -31,19 +31,11 @@
   z-index: 10;
 }
 
-.heroSubtitle {
-  font-family: var(--font-condensed);
-  font-size: 32px;
-  color: #fff;
-  margin-bottom: 8px;
-  letter-spacing: 1px;
-}
-
 .heroTitle {
   font-family: var(--font-condensed);
-  font-size: 48px;
+  font-size: clamp(2rem, 5.5vw, 3.25rem);
   color: #fff;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
   letter-spacing: 2px;
 }
 
@@ -51,26 +43,26 @@
   display: flex;
   gap: 20px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
-.heroBtnSolid {
-  background-color: #2a2a2a;
-  color: #fff;
-  padding: 16px 40px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  border: none;
+.heroGlassLink {
+  display: inline-flex;
+  text-decoration: none;
 }
 
-.heroBtnOutline {
-  background-color: #fff;
-  color: #000;
-  padding: 16px 40px;
-  font-size: 14px;
+.heroGlassPrimary :global(.glass) {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.heroBtnText {
+  color: #ffffff;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1px;
-  border: none;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* 3. Categories */
@@ -216,12 +208,15 @@
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #fff;
-  color: #000;
-  padding: 12px 24px;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.collectionLabelText {
+  color: #ffffff;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   white-space: nowrap;
 }
 
@@ -251,15 +246,9 @@
   text-transform: uppercase;
 }
 
-.referralBtn {
-  display: inline-block;
-  background-color: #ffffff;
-  color: #000000;
-  padding: 16px 40px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  border-radius: 50px;
+.referralGlassLink {
+  display: inline-flex;
+  text-decoration: none;
 }
 
 /* 7. Secondary Collections */
@@ -294,19 +283,27 @@
   bottom: 32px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #fff;
-  color: #000;
-  padding: 14px 32px;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.collectionLabelLgText {
+  color: #ffffff;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   white-space: nowrap;
+}
+
+.membersClubGlass :global(.glass) {
+  background: rgba(12, 12, 16, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 /* 7. Members Club Banner */
 .membersClubBanner {
-  background-color: #000;
-  background-image: url('/catalog/WhatsApp Image 2026-04-29 at 10.46.50 PM (1).jpeg');
+  background-color: #050505;
+  background-image: url('https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?auto=format&fit=crop&w=1920&q=85');
   background-size: cover;
   background-position: center;
   padding: 100px 0;
@@ -342,7 +339,7 @@
 .membersClubTitle {
   color: #fff;
   font-family: var(--font-condensed);
-  font-size: 48px;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
   margin-bottom: 16px;
   line-height: 1;
 }
@@ -370,7 +367,29 @@
 }
 
 @media (max-width: 768px) {
+  .hero {
+    height: 75vh;
+    min-height: 520px;
+  }
+
+  .heroOverlay {
+    padding: 0 16px;
+  }
+
+  .collectionGrid3,
   .collectionGrid2 {
     grid-template-columns: 1fr;
+  }
+
+  .membersClubBanner {
+    padding: 64px 16px;
+  }
+
+  .membersClubContent {
+    padding: 0;
+  }
+
+  .membersClubGlass :global(.glass) {
+    padding: 28px 22px !important;
   }
 }

@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import clientPromise from '@/lib/mongodb';
 import { ObjectId } from 'mongodb';
+import fs from 'fs';
+import path from 'path';
 
 async function getCollection() {
   const client = await clientPromise;
@@ -8,16 +10,45 @@ async function getCollection() {
   return db.collection('music');
 }
 
+function encodeLocalAudio(relativePath: string): string {
+  try {
+    const diskPath = path.join(process.cwd(), 'public', relativePath);
+    if (fs.existsSync(diskPath)) {
+      const b64 = fs.readFileSync(diskPath).toString('base64');
+      return `data:audio/mpeg;base64,${b64}`;
+    }
+  } catch (err) {
+    console.error('Failed to encode audio:', relativePath, err);
+  }
+  return `/${relativePath}`;
+}
+
+function getDefaultTracks() {
+  return [
+    {
+      name: 'GLINT VIBES - Official Theme',
+      src: encodeLocalAudio('music/background.mp3'),
+      createdAt: new Date().toISOString(),
+    },
+  ];
+}
+
 export async function GET() {
   try {
     const col = await getCollection();
-    const items = await col.find({}).toArray();
+    let items = await col.find({}).toArray();
+
+    if (items.length === 0) {
+      await col.insertMany(getDefaultTracks());
+      items = await col.find({}).toArray();
+    }
 
     const formatted = items.map(item => {
+      const isExternal = typeof item.src === 'string' && item.src.startsWith('http');
       return { 
         id: String(item._id), 
         name: item.name || 'Untitled', 
-        src: `/api/media?type=music&id=${item._id}`
+        src: isExternal ? item.src : `/api/media?type=music&id=${item._id}`
       };
     });
 
@@ -37,7 +68,7 @@ export async function POST(request: Request) {
     }
 
     const col = await getCollection();
-    const result = await col.insertOne({ name, src });
+    const result = await col.insertOne({ name, src, createdAt: new Date().toISOString() });
 
     return NextResponse.json({ success: true, id: String(result.insertedId) });
   } catch (error) {

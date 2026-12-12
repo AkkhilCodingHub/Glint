@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import clientPromise from '@/lib/mongodb';
 import { ObjectId } from 'mongodb';
-import { Product } from '@/data/products';
+import { Product, products as initialProducts } from '@/data/products';
+import fs from 'fs';
+import path from 'path';
 
 async function getCollection() {
   const client = await clientPromise;
@@ -9,17 +11,46 @@ async function getCollection() {
   return db.collection('products');
 }
 
+function resolveImage(img: string): string {
+  if (img.startsWith('data:') || img.startsWith('http')) return img;
+  if (img.startsWith('/')) {
+    const diskPath = path.join(process.cwd(), 'public', img);
+    if (fs.existsSync(diskPath)) {
+      const ext = path.extname(diskPath).toLowerCase();
+      const mime = ext === '.png' ? 'image/png' : 'image/jpeg';
+      const b64 = fs.readFileSync(diskPath).toString('base64');
+      return `data:${mime};base64,${b64}`;
+    }
+  }
+  return img;
+}
+
 export async function GET() {
   try {
     const col = await getCollection();
-    const items = await col.find({}).toArray();
+    let items = await col.find({}).toArray();
+
+    if (items.length === 0) {
+      const seeded = initialProducts.map(p => ({
+        name: p.name,
+        price: p.price,
+        image: resolveImage(p.image),
+        category: p.category,
+        description: p.description,
+        isEarlyAccess: p.isEarlyAccess || false,
+        details: p.details || []
+      }));
+      await col.insertMany(seeded);
+      items = await col.find({}).toArray();
+    }
 
     const formatted = items.map(item => {
       const { _id, ...rest } = item;
+      const isDataUri = typeof rest.image === 'string' && rest.image.startsWith('data:');
       return { 
         id: String(_id), 
-        ...rest, 
-        image: `/api/media?type=product&id=${_id}` 
+        ...rest,
+        image: isDataUri ? `/api/media?type=product&id=${_id}` : rest.image,
       } as Product;
     });
 
@@ -76,10 +107,10 @@ export async function DELETE(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
-    const { id, category } = await request.json();
+    const { id, category, price, name, description } = await request.json();
     
-    if (!id || !category) {
-      return NextResponse.json({ error: 'Missing parameters' }, { status: 400 });
+    if (!id) {
+      return NextResponse.json({ error: 'Missing product ID' }, { status: 400 });
     }
 
     const col = await getCollection();
@@ -91,11 +122,17 @@ export async function PATCH(request: Request) {
       query = { id: id };
     }
 
-    await col.updateOne(query, { $set: { category } });
+    const updateFields: Record<string, unknown> = {};
+    if (category !== undefined) updateFields.category = category;
+    if (price !== undefined) updateFields.price = Number(price);
+    if (name !== undefined) updateFields.name = name;
+    if (description !== undefined) updateFields.description = description;
+
+    await col.updateOne(query, { $set: updateFields });
 
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Database PATCH Error:', error);
-    return NextResponse.json({ error: 'Failed to update product category' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to update product' }, { status: 500 });
   }
 }
