@@ -36,7 +36,11 @@ export const metadata: Metadata = {
   },
   description:
     "Discover exclusive jewelry, watches, perfumes, and apparel at GLINT. Elevate your aura with our curated luxury collections. Join the Members Club for exclusive drops.",
-  metadataBase: new URL(process.env.NEXTAUTH_URL || "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      process.env.NEXTAUTH_URL ||
+      "https://glint-vert.vercel.app"
+  ),
   openGraph: {
     title: "GLINT | Premium Accessories & Apparel",
     description: "Discover exclusive jewelry, watches, perfumes, and apparel at GLINT. Elevate your aura.",
