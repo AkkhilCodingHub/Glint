@@ -61,8 +61,47 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const { name, src } = await request.json();
-    
+    const body = await request.json();
+
+    if (body?.action === 'chunk') {
+      const { uploadId, index, total, name, chunk } = body as {
+        uploadId?: string;
+        index?: number;
+        total?: number;
+        name?: string;
+        chunk?: string;
+      };
+
+      if (!uploadId || typeof index !== 'number' || typeof total !== 'number' || !name || typeof chunk !== 'string') {
+        return NextResponse.json({ error: 'Invalid chunk payload' }, { status: 400 });
+      }
+
+      const client = await clientPromise;
+      const db = client.db();
+      const chunksCol = db.collection('music_upload_chunks');
+
+      await chunksCol.updateOne(
+        { uploadId, index },
+        { $set: { uploadId, index, chunk, createdAt: new Date().toISOString() } },
+        { upsert: true }
+      );
+
+      const receivedCount = await chunksCol.countDocuments({ uploadId });
+      if (receivedCount < total) {
+        return NextResponse.json({ success: true, assembled: false, receivedCount, total });
+      }
+
+      const parts = await chunksCol.find({ uploadId }).sort({ index: 1 }).toArray();
+      const fullSrc = parts.map(p => String(p.chunk || '')).join('');
+      await chunksCol.deleteMany({ uploadId });
+
+      const col = db.collection('music');
+      const result = await col.insertOne({ name, src: fullSrc, createdAt: new Date().toISOString() });
+      return NextResponse.json({ success: true, assembled: true, id: String(result.insertedId) });
+    }
+
+    const { name, src } = body;
+
     if (!name || !src) {
       return NextResponse.json({ error: 'Missing name or track source' }, { status: 400 });
     }

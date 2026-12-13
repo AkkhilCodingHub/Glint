@@ -120,7 +120,7 @@ export default function AdminSettings() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!file.name.endsWith('.mp3')) {
+    if (!file.name.toLowerCase().endsWith('.mp3') && file.type !== 'audio/mpeg') {
       alert('Please upload a valid .mp3 audio file.');
       return;
     }
@@ -161,13 +161,42 @@ export default function AdminSettings() {
     setErrorMessage('');
 
     try {
-      const res = await fetch('/api/music', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: trackName, src }),
-      });
+      const CHUNK_SIZE = 2_000_000;
+      let ok = false;
 
-      if (res.ok) {
+      if (src.length <= 2_500_000) {
+        const res = await fetch('/api/music', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: trackName, src }),
+        });
+        ok = res.ok;
+      } else {
+        const uploadId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        const total = Math.ceil(src.length / CHUNK_SIZE);
+        ok = true;
+        for (let index = 0; index < total; index++) {
+          const chunk = src.slice(index * CHUNK_SIZE, (index + 1) * CHUNK_SIZE);
+          const res = await fetch('/api/music', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'chunk',
+              uploadId,
+              index,
+              total,
+              name: trackName,
+              chunk,
+            }),
+          });
+          if (!res.ok) {
+            ok = false;
+            break;
+          }
+        }
+      }
+
+      if (ok) {
         setMusicStatus('success');
         setTrackName('');
         setTrackLink('');
