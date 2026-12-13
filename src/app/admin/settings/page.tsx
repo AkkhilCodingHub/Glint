@@ -120,7 +120,12 @@ export default function AdminSettings() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!file.name.toLowerCase().endsWith('.mp3') && file.type !== 'audio/mpeg') {
+    const isMp3OrAudio =
+      file.name.toLowerCase().endsWith('.mp3') ||
+      file.type.startsWith('audio/') ||
+      !file.type;
+
+    if (!isMp3OrAudio) {
       alert('Please upload a valid .mp3 audio file.');
       return;
     }
@@ -765,7 +770,7 @@ export default function AdminSettings() {
                 <input 
                   id="musicFileInput"
                   type="file" 
-                  accept="audio/mp3" 
+                  accept=".mp3,audio/mpeg,audio/mp3,audio/*" 
                   onChange={handleFileChange}
                   required={sourceType === 'file'}
                   style={{ border: 'none', padding: '8px 0', background: 'transparent' }}
