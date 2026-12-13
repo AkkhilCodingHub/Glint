@@ -4,6 +4,7 @@ import styles from './admin.module.css';
 import Link from 'next/link';
 import { usePathname, redirect } from 'next/navigation';
 import { signOut, useSession } from 'next-auth/react';
+import { useState } from 'react';
 
 export default function AdminLayout({
   children,
@@ -12,6 +13,7 @@ export default function AdminLayout({
 }) {
   const pathname = usePathname();
   const { data: session, status } = useSession();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   if (status === 'loading') {
     return (
@@ -38,11 +40,30 @@ export default function AdminLayout({
   const userName = session?.user?.name || 'Admin';
   const userInitial = userName.charAt(0).toUpperCase();
 
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
     <div className={styles.adminContainer}>
-      <aside className={styles.sidebar}>
-        <div className={styles.logo}>GLINT ADMIN</div>
-        <nav className={styles.nav}>
+      {mobileMenuOpen && (
+        <div
+          className={styles.mobileBackdrop}
+          onClick={closeMobileMenu}
+          aria-hidden="true"
+        />
+      )}
+      <aside className={`${styles.sidebar} ${mobileMenuOpen ? styles.sidebarOpen : ''}`}>
+        <div className={styles.sidebarHeader}>
+          <div className={styles.logo}>GLINT ADMIN</div>
+          <button
+            type="button"
+            className={styles.mobileCloseBtn}
+            onClick={closeMobileMenu}
+            aria-label="Close admin menu"
+          >
+            ✕
+          </button>
+        </div>
+        <nav className={styles.nav} onClick={closeMobileMenu}>
           <Link 
             href="/admin" 
             className={`${styles.navItem} ${pathname === '/admin' ? styles.navItemActive : ''}`}
@@ -89,6 +110,14 @@ export default function AdminLayout({
       </aside>
       <main className={styles.mainContent}>
         <header className={styles.adminTopBar}>
+          <button
+            type="button"
+            className={styles.mobileMenuBtn}
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open admin menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
           <div className={styles.searchContainer}>
             <input type="text" placeholder="Global search..." className={styles.topSearch} />
           </div>
@@ -99,7 +128,7 @@ export default function AdminLayout({
             </div>
             <div className={styles.adminProfile}>
               <div className={styles.avatar}>{userInitial}</div>
-              <span>{userName}</span>
+              <span className={styles.adminName}>{userName}</span>
             </div>
           </div>
         </header>

@@ -11,6 +11,7 @@
  */
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { UIProvider } from "@/context/UIContext";
 import { MembershipProvider } from "@/context/MembershipContext";
 import { CartProvider } from "@/context/CartContext";
@@ -31,6 +32,9 @@ const Footer = dynamic(() => import("@/components/Footer"), {
 });
 
 export default function ClientProviders({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith("/admin");
+
   return (
     <UIProvider>
       <AuthProvider>
@@ -39,11 +43,11 @@ export default function ClientProviders({ children }: { children: ReactNode }) {
             <WishlistProvider>
               <MembershipProvider>
                 <LoadingScreen />
-                <Navbar />
-                <Drawers />
-                <MusicPlayer />
+                {!isAdminRoute && <Navbar />}
+                {!isAdminRoute && <Drawers />}
+                {!isAdminRoute && <MusicPlayer />}
                 <main>{children}</main>
-                <Footer />
+                {!isAdminRoute && <Footer />}
               </MembershipProvider>
             </WishlistProvider>
           </CartProvider>
