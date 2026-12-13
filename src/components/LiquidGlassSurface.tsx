@@ -18,13 +18,15 @@ export interface LiquidGlassSurfaceProps {
   mode?: "standard" | "polar" | "prominent" | "shader";
   mouseContainer?: RefObject<HTMLElement | null> | null;
   fullWidth?: boolean;
+  lite?: boolean;
   style?: CSSProperties;
   onClick?: () => void;
 }
 
 /**
  * SSR-safe wrapper around `liquid-glass-react` that integrates cleanly
- * into flex/grid layouts without absolute-centering side effects.
+ * into flex/grid layouts and automatically uses a lightweight CSS glass
+ * surface on mobile/touch/reduced-motion devices for 60fps performance.
  */
 export default function LiquidGlassSurface({
   children,
@@ -40,16 +42,24 @@ export default function LiquidGlassSurface({
   mode = "standard",
   mouseContainer = null,
   fullWidth = false,
+  lite = false,
   style,
   onClick,
 }: LiquidGlassSurfaceProps) {
-  const [mounted, setMounted] = useState(false);
+  const [useFullGlass, setUseFullGlass] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    if (lite || typeof window === "undefined") return;
+    const lowPowerQuery = window.matchMedia(
+      "(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), (max-width: 768px)"
+    );
+    const update = () => setUseFullGlass(!lowPowerQuery.matches);
+    update();
+    lowPowerQuery.addEventListener("change", update);
+    return () => lowPowerQuery.removeEventListener("change", update);
+  }, [lite]);
 
-  if (!mounted) {
+  if (!useFullGlass) {
     return (
       <div
         className={`${styles.wrapper} ${fullWidth ? styles.fullWidth : ""} ${className}`}
@@ -57,7 +67,7 @@ export default function LiquidGlassSurface({
         onClick={onClick}
       >
         <div
-          className={styles.fallback}
+          className={`${styles.fallback} ${overLight ? styles.fallbackLight : ""}`}
           style={{
             padding,
             borderRadius: `${cornerRadius}px`,

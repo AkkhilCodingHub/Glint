@@ -54,7 +54,11 @@ export async function GET() {
       } as Product;
     });
 
-    return NextResponse.json(formatted);
+    return NextResponse.json(formatted, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+      },
+    });
   } catch (error) {
     console.error('Database GET Error:', error);
     return NextResponse.json({ error: 'Database connection failed' }, { status: 500 });

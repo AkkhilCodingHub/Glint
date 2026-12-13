@@ -79,7 +79,7 @@ export default function Home() {
     },
   ];
 
-  const roundaboutCategories = [...categories, ...categories, ...categories, ...categories];
+  const roundaboutCategories = [...categories, ...categories];
   const topDrips = products.slice(0, 4);
 
   return (
@@ -172,7 +172,7 @@ export default function Home() {
               <Link href="/shop" className={styles.collectionCard}>
                 <Image src={assets.main_page_1 || "/api/media?type=asset&key=main_page_1"} alt="Glint" fill sizes="(max-width: 768px) 100vw, 33vw" />
                 <div className={styles.collectionLabel}>
-                  <LiquidGlassSurface cornerRadius={999} padding="10px 22px" displacementScale={48} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                  <LiquidGlassSurface lite cornerRadius={999} padding="10px 22px">
                     <span className={styles.collectionLabelText}>SHOP GLINT</span>
                   </LiquidGlassSurface>
                 </div>
@@ -180,7 +180,7 @@ export default function Home() {
               <Link href="/shop" className={styles.collectionCard}>
                 <Image src={assets.main_page_2 || "/api/media?type=asset&key=main_page_2"} alt="Glint Apparel" fill sizes="(max-width: 768px) 100vw, 33vw" />
                 <div className={styles.collectionLabel}>
-                  <LiquidGlassSurface cornerRadius={999} padding="10px 22px" displacementScale={48} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                  <LiquidGlassSurface lite cornerRadius={999} padding="10px 22px">
                     <span className={styles.collectionLabelText}>SHOP GLINT APPAREL</span>
                   </LiquidGlassSurface>
                 </div>
@@ -188,7 +188,7 @@ export default function Home() {
               <Link href="/shop" className={styles.collectionCard}>
                 <Image src={assets.main_page_3 || "/api/media?type=asset&key=main_page_3"} alt="Glint Essentials" fill sizes="(max-width: 768px) 100vw, 33vw" />
                 <div className={styles.collectionLabel}>
-                  <LiquidGlassSurface cornerRadius={999} padding="10px 22px" displacementScale={48} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                  <LiquidGlassSurface lite cornerRadius={999} padding="10px 22px">
                     <span className={styles.collectionLabelText}>SHOP GLINT ESSENTIALS</span>
                   </LiquidGlassSurface>
                 </div>
@@ -205,12 +205,9 @@ export default function Home() {
               <p className={styles.referralText}>Share the love and get rewarded when your friends make a purchase!</p>
               <Link href="/members" className={styles.referralGlassLink}>
                 <LiquidGlassSurface
+                  lite
                   cornerRadius={999}
                   padding="16px 40px"
-                  displacementScale={55}
-                  blurAmount={0.09}
-                  saturation={150}
-                  elasticity={0.24}
                 >
                   <span className={styles.heroBtnText}>BECOME A MEMBER</span>
                 </LiquidGlassSurface>
@@ -246,7 +243,7 @@ export default function Home() {
               <Link href="/shop" className={styles.collectionCardLg}>
                 <Image src={assets.main_page_4 || "/api/media?type=asset&key=main_page_4"} alt="Most Wanted" fill sizes="(max-width: 768px) 100vw, 50vw" />
                 <div className={styles.collectionLabelLg}>
-                  <LiquidGlassSurface cornerRadius={999} padding="12px 28px" displacementScale={52} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                  <LiquidGlassSurface lite cornerRadius={999} padding="12px 28px">
                     <span className={styles.collectionLabelLgText}>SHOP MOST WANTED</span>
                   </LiquidGlassSurface>
                 </div>
@@ -254,7 +251,7 @@ export default function Home() {
               <Link href="/shop" className={styles.collectionCardLg}>
                 <Image src={assets.main_page_5 || "/api/media?type=asset&key=main_page_5"} alt="Flash Sale" fill sizes="(max-width: 768px) 100vw, 50vw" />
                 <div className={styles.collectionLabelLg}>
-                  <LiquidGlassSurface cornerRadius={999} padding="12px 28px" displacementScale={52} blurAmount={0.09} saturation={145} elasticity={0.2}>
+                  <LiquidGlassSurface lite cornerRadius={999} padding="12px 28px">
                     <span className={styles.collectionLabelLgText}>SHOP FLASH SALE</span>
                   </LiquidGlassSurface>
                 </div>
@@ -269,12 +266,9 @@ export default function Home() {
           style={assets.bg_cuban ? { backgroundImage: `url(${assets.bg_cuban})` } : undefined}
         >
           <LiquidGlassSurface
+            lite
             cornerRadius={28}
             padding="44px 48px"
-            displacementScale={55}
-            blurAmount={0.1}
-            saturation={145}
-            elasticity={0.08}
             className={styles.membersClubGlass}
           >
             <div className={styles.membersClubContent}>

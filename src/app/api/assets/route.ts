@@ -71,7 +71,11 @@ export async function GET() {
       }
     }
 
-    return NextResponse.json(mappedAssets);
+    return NextResponse.json(mappedAssets, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+      },
+    });
   } catch (error) {
     console.error('Database GET Assets Error:', error);
     return NextResponse.json({ error: 'Database connection failed' }, { status: 500 });
